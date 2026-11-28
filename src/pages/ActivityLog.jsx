@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Pagination } from "flowbite-react";
 import getActivityIcon from "../utils/ActivityIcons.jsx";
-import {formatDate, formatDateWithHoursMinutes, formatDateWithWeekday} from "../utils/DateUtils.js";
+import { formatDateWithHoursMinutes } from "../utils/DateUtils.js";
 import { toTitleCase } from "../utils/StringUtils.js"
 import { ENDPOINTS } from "../config/endpoints.js";
 
