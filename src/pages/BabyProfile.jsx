@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Card } from "flowbite-react";
-import { Button, Modal } from "flowbite-react";
+import { Button } from "flowbite-react";
 import { LiaUserCircle } from "react-icons/lia";
 import { ProfileField } from "../components/ProfileField.jsx"
 import { formatDate, formatDateWithHoursMinutes } from "../utils/DateUtils.js"

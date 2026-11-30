@@ -34,7 +34,7 @@ export function EventFormModal({mode = "create", babyId, event = null, open, onC
             amount: payload.feedingAmount ?? payload.sleepDuration ?? payload.sleepDurationMin ?? "",
             notes: payload.notes ?? "",
             diaperType: payload.diaperType ?? "",
-            startTime: payload.startTime ?? payload.eventTime ?? "",
+            startTime: payload.startTime ?? event.eventTime ?? "",
             endTime: payload.endTime ?? "",
             eventTime: payload.eventTime ?? "",
         };
@@ -98,6 +98,7 @@ export function EventFormModal({mode = "create", babyId, event = null, open, onC
             const isEdit = mode === "edit";
             const requestBody = isEdit
                 ? {
+                    eventTime: request.eventTime,
                     payload: request.payload
                 }
                 : {
