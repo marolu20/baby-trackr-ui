@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@nivo/bar": "^0.99.0",
+    "@nivo/core": "^0.99.0",
     "@tailwindcss/vite": "^4.3.3",
     "axios": "^1.18.1",
     "flowbite-react": "^0.12.17",
@@ -32,5 +34,10 @@
   },
   "allowScripts": {
     "fsevents@2.3.3": true
+  },
+  "overrides": {
+    "flowbite-react": {
+      "deepmerge-ts": "8.0.0"
+    }
   }
 }
