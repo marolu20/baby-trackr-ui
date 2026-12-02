@@ -1,13 +1,9 @@
-import { useState } from "react";
-import { Sidebar } from "flowbite-react";
 import {
     HiChartPie,
     HiUser,
     HiDocumentReport,
     HiTrendingUp,
     HiOutlineUserCircle,
-    HiChevronDown,
-    HiChevronUp
 } from "react-icons/hi";
 import { LuBaby } from "react-icons/lu";
 import { useLocation, Link } from "react-router-dom";
@@ -16,7 +12,6 @@ export function AppSideBar() {
     const location = useLocation();
     const currentPath = location.pathname;
 
-    const [isActivityOpen, setIsActivityOpen] = useState(false);
 
     const getLinkClass = (path) => {
         const baseClass = "flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 w-full";
