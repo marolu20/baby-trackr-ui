@@ -1,0 +1,97 @@
+import { useState, useEffect } from "react";
+import { getFeedingReport } from "../../api/reportsApi.js";
+import ReportSummaryCard from "./ReportSummaryCard.jsx";
+import { GiBabyBottle } from "react-icons/gi";
+import { LuDroplets } from "react-icons/lu";
+import FeedingChart from "./FeedingChart.jsx";
+
+export default function FeedingReport({ babyId, period, granularity }) {
+
+    const [report, setReport] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        if (!babyId) return;
+
+        let ignore = false;
+
+        async function loadReport() {
+            setLoading(true);
+            setError(null);
+
+            try {
+                const data = await getFeedingReport(
+                    babyId,
+                    period,
+                    granularity
+                );
+
+                if (!ignore) {
+                    setReport(data);
+                }
+            } catch (error) {
+                if (!ignore) {
+                    setError("Unable to load feeding report.");
+                }
+            } finally {
+                if (!ignore) {
+                    setLoading(false);
+                }
+            }
+        }
+
+        loadReport();
+
+        return () => {
+            ignore = true;
+        };
+
+    }, [babyId, period, granularity]);
+
+    if (loading) {
+        return (
+            <p className="text-sm font-medium text-gray-400">
+                Loading feeding report...
+            </p>
+        );
+    }
+
+    if (error) {
+        return (
+            <p className="text-sm font-medium text-red-500">
+                {error}
+            </p>
+        );
+    }
+
+    if (!report) return null;
+
+    return (
+        <div className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 max-w-xl">
+
+                <ReportSummaryCard
+                    title="Total Feedings"
+                    value={report.overall.totalFeedings}
+                    icon={GiBabyBottle}
+                    iconColor="text-blue-500"
+                    iconBackground="bg-blue-100"
+                />
+
+                <ReportSummaryCard
+                    title="Total Ounces"
+                    value={report.overall.totalOunces}
+                    unit="oz"
+                    icon={LuDroplets}
+                    iconColor="text-blue-500"
+                    iconBackground="bg-blue-100"
+                />
+            </div>
+                <FeedingChart
+                    buckets={report.buckets}
+                    granularity={granularity}
+                />
+        </div>
+    );
+}

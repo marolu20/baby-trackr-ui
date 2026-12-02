@@ -83,3 +83,23 @@ export function formatDuration(minutes) {
         return `${hours} hr ${remainingMinutes} min`;
     }
 }
+
+export function formatChartDate(date, granularity) {
+    const options = {
+        timeZone: "UTC"
+    };
+
+    switch (granularity) {
+        case "YEAR":
+            options.year = "numeric";
+            break;
+        case "MONTH":
+            options.month = "short";
+            break;
+        default:
+            options.month = "short";
+            options.day = "numeric";
+    }
+
+    return new Date(date).toLocaleDateString("en-US", options);
+}
