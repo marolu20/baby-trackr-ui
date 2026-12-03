@@ -7,6 +7,8 @@ import ReportFilters from "../components/reports/ReportFilters";
 import { GRANULARITY_OPTIONS } from "../config/reportConfig";
 import EmptyReportState from "../components/EmptyReportState.jsx";
 import FeedingReport from "../components/reports/FeedingReport.jsx";
+import SleepReport from "../components/reports/SleepReport.jsx";
+import DiaperReport from "../components/reports/DiaperReport.jsx";
 
 const tabColors = [
     "border-blue-500 text-blue-500",
@@ -86,11 +88,23 @@ export default function ReportsPage() {
                         </TabItem>
 
                         <TabItem title="Sleep" icon={GiNightSleep}>
-                            <div>Sleep Report</div>
+                            {activeTab === 1 && (
+                                <SleepReport
+                                    babyId={babyId}
+                                    period={period}
+                                    granularity={granularity}
+                                />
+                            )}
                         </TabItem>
 
                         <TabItem title="Diaper" icon={TbDiaper}>
-                            <div>Diaper Report</div>
+                            {activeTab === 2 && (
+                                <DiaperReport
+                                    babyId={babyId}
+                                    period={period}
+                                    granularity={granularity}
+                                />
+                            )}
                         </TabItem>
                     </Tabs>
             </div>

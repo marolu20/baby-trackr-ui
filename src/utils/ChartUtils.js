@@ -9,10 +9,14 @@ export function getXAxisTickValues(buckets, maxTicks = 12) {
         .map(bucket => bucket.date);
 }
 
-export function getYAxisTickValues(buckets, metric, maxIntervals = 5) {
+export function getYAxisTickValues(buckets, metrics, maxIntervals = 5) {
+    const keys = Array.isArray(metrics) ? metrics : [metrics];
+
     const maxMetricValue = Math.max(
         1,
-        ...buckets.map(bucket => bucket[metric])
+        ...buckets.flatMap(bucket =>
+            keys.map(key => bucket[key])
+        )
     );
 
     const tickInterval = Math.max(

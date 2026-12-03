@@ -15,3 +15,18 @@ export const REPORT_CHART_THEME = {
         }
     }
 };
+
+export const DIAPER_CATEGORIES = {
+    totalWetDiapers: {
+        label: "Wet",
+        color: "#0d9488"
+    },
+    totalSolidDiapers: {
+        label: "Solid",
+        color: "#f59e0b"
+    },
+    totalMixedDiapers: {
+        label: "Mixed",
+        color: "#8b5cf6"
+    }
+};
