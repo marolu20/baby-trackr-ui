@@ -2,8 +2,9 @@ import { useState, useEffect } from "react";
 import { getSleepReport } from "../../api/reportsApi.js";
 import ReportSummaryCard from "./ReportSummaryCard.jsx";
 import { GiNightSleep } from "react-icons/gi";
-
+import { FiClock } from "react-icons/fi";
 import SleepChart from "./SleepChart.jsx";
+import DurationValue from "./DurationValue.jsx";
 
 export default function SleepReport({ babyId, period, granularity }) {
     const [report, setReport] = useState(null);
@@ -68,7 +69,7 @@ export default function SleepReport({ babyId, period, granularity }) {
 
     return (
         <div className="flex flex-col gap-6">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 max-w-xl">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 max-w-[656px]">
 
                 <ReportSummaryCard
                     title="Total Sleep Sessions"
@@ -79,10 +80,13 @@ export default function SleepReport({ babyId, period, granularity }) {
                 />
 
                 <ReportSummaryCard
-                    title="Total Minutes"
-                    value={report.overall.totalSleepMinutes}
-                    unit="min"
-                    icon={GiNightSleep}
+                    title="Total Sleep Duration"
+                    value={
+                        <DurationValue
+                            minutes={report.overall.totalSleepMinutes}
+                        />
+                    }
+                    icon={FiClock}
                     iconColor="text-indigo-500"
                     iconBackground="bg-indigo-100"
                 />

@@ -49,7 +49,7 @@ export default function SleepChart({ buckets, granularity }) {
                     onChange={setMetric}
                     width="w-44"
                     options={[
-                        { value: "totalSleepMinutes", label: "Total Sleep Minutes" },
+                        { value: "totalSleepMinutes", label: "Total Sleep Duration" },
                         { value: "totalSleepSessions", label: "Total Sleep Sessions" }
                     ]}
                 />
