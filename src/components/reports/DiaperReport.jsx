@@ -70,7 +70,7 @@ export default function DiaperReport({ babyId, period, granularity }) {
 
     return (
         <div className="flex flex-col gap-6">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 max-w-[1328px]">
 
                 <ReportSummaryCard
                     title="Total Diaper Changes"
@@ -83,7 +83,6 @@ export default function DiaperReport({ babyId, period, granularity }) {
                 <ReportSummaryCard
                     title="Total Wet Diapers"
                     value={report.overall.totalWetDiapers }
-                    unit="oz"
                     icon={LuDroplets}
                     iconColor="text-teal-500"
                     iconBackground="bg-teal-100"
@@ -92,7 +91,6 @@ export default function DiaperReport({ babyId, period, granularity }) {
                 <ReportSummaryCard
                     title="Total Solid Diapers"
                     value={report.overall.totalSolidDiapers }
-                    unit="oz"
                     icon={FaPoop}
                     iconColor="text-amber-500"
                     iconBackground="bg-amber-100"
@@ -101,7 +99,6 @@ export default function DiaperReport({ babyId, period, granularity }) {
                 <ReportSummaryCard
                     title="Total Mixed Diapers"
                     value={report.overall.totalMixedDiapers }
-                    unit="oz"
                     icon={LuBlend}
                     iconColor="text-violet-500"
                     iconBackground="bg-violet-100"
