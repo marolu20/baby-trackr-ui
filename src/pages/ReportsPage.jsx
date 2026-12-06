@@ -9,6 +9,7 @@ import EmptyReportState from "../components/EmptyReportState.jsx";
 import FeedingReport from "../components/reports/FeedingReport.jsx";
 import SleepReport from "../components/reports/SleepReport.jsx";
 import DiaperReport from "../components/reports/DiaperReport.jsx";
+import HistoricalReport from "../components/reports/HistoricalReport.jsx";
 
 const tabColors = [
     "border-blue-500 text-blue-500",
@@ -79,31 +80,53 @@ export default function ReportsPage() {
                     >
                         <TabItem active title="Feeding" icon={GiBabyBottle}>
                             {activeTab === 0 && (
-                                <FeedingReport
-                                    babyId={babyId}
-                                    period={period}
-                                    granularity={granularity}
-                                />
+                                <div className="flex flex-col gap-6">
+                                    <FeedingReport
+                                        babyId={babyId}
+                                        period={period}
+                                        granularity={granularity}
+                                    />
+
+                                    <HistoricalReport
+                                        babyId={babyId}
+                                        activityType="FEEDING"
+                                    />
+                                </div>
                             )}
                         </TabItem>
 
                         <TabItem title="Sleep" icon={GiNightSleep}>
                             {activeTab === 1 && (
-                                <SleepReport
-                                    babyId={babyId}
-                                    period={period}
-                                    granularity={granularity}
-                                />
+                                <div className="flex flex-col gap-6">
+                                    <SleepReport
+                                        babyId={babyId}
+                                        period={period}
+                                        granularity={granularity}
+                                    />
+
+                                    <HistoricalReport
+                                        babyId={babyId}
+                                        activityType="SLEEP"
+                                    />
+                                </div>
                             )}
                         </TabItem>
 
                         <TabItem title="Diaper" icon={TbDiaper}>
                             {activeTab === 2 && (
-                                <DiaperReport
-                                    babyId={babyId}
-                                    period={period}
-                                    granularity={granularity}
-                                />
+                                <div className="flex flex-col gap-6">
+                                    <DiaperReport
+                                        babyId={babyId}
+                                        period={period}
+                                        granularity={granularity}
+                                    />
+
+                                    <HistoricalReport
+                                        babyId={babyId}
+                                        activityType="DIAPER"
+                                    />
+
+                                </div>
                             )}
                         </TabItem>
                     </Tabs>
