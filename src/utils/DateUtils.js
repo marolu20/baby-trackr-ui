@@ -83,3 +83,48 @@ export function formatDuration(minutes) {
         return `${hours} hr ${remainingMinutes} min`;
     }
 }
+
+export function formatChartDate(date, granularity) {
+    const options = {
+        timeZone: "UTC"
+    };
+
+    switch (granularity) {
+        case "YEAR":
+            options.year = "numeric";
+            break;
+        case "MONTH":
+            options.month = "short";
+            break;
+        default:
+            options.month = "short";
+            options.day = "numeric";
+    }
+
+    return new Date(date).toLocaleDateString("en-US", options);
+}
+
+export function toDateObject(dateString) {
+    if (!dateString) return null;
+
+    return new Date(`${dateString}T00:00:00`);
+}
+
+export function toDateString(date) {
+    if (!date) return "";
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+export function formatReportDate(date) {
+    return new Date(date).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC"
+    });
+}

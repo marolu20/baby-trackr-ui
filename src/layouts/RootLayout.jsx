@@ -7,14 +7,11 @@
     import {ENDPOINTS} from "../config/endpoints.js";
     
     function RootLayout() {
-        const [ eventModalOpen, setEventModalOpen ] = useState(false)
-        const [ deleteModalOpen, setDeleteModalOpen] = useState(false);
-        const [ selectBabyModalOpen, setSelectBabyModalOpen] = useState(false)
-        const [ loading, setLoading ] = useState(true);
+        const [eventModalOpen, setEventModalOpen] = useState(false);
+        const [selectBabyModalOpen, setSelectBabyModalOpen] = useState(false);
 
-        const [ babies, setBabies ] = useState([]);
-        const [ currentBaby, setCurrentBaby ] = useState(null)
-
+        const [babies, setBabies] = useState([]);
+        const [currentBaby, setCurrentBaby] = useState(null);
         const location = useLocation();
         const navigate = useNavigate();
 
@@ -24,16 +21,14 @@
     
         const searchParams = new URLSearchParams(location.search)
         const queryBabyId = searchParams.get("babyId");
-    
-        const currentBabyId = Number(
-            match?.params?.id ?? queryBabyId
-        );
 
-    
         function handleBabyChange(baby) {
-            setCurrentBaby(baby)
+            setCurrentBaby(baby);
+
             if (location.pathname === "/activity") {
                 navigate(`/activity?babyId=${baby.id}`);
+            } else if (location.pathname === "/reports") {
+                navigate(`/reports?babyId=${baby.id}`);
             } else {
                 navigate(`/babies/${baby.id}`);
             }
@@ -78,12 +73,30 @@
     
             } catch(error) {
                 console.error(error)
-            } finally {
-                setLoading(false)
             }
         }
-    
+
         useEffect(() => {
+            async function loadBabies() {
+                try {
+                    const response = await fetch(`${ENDPOINTS.babies}/babies`);
+
+                    if (!response.ok) {
+                        throw new Error("No babies found");
+                    }
+
+                    const data = await response.json();
+
+                    const babyList = Array.isArray(data)
+                        ? data
+                        : (data.babies ?? []);
+
+                    setBabies(babyList);
+
+                } catch (error) {
+                    console.error(error);
+                }
+            }
             loadBabies();
         }, []);
     
@@ -102,7 +115,7 @@
                             onLogEvent={handleLogEvent}
                         />
                         <main className="flex-1 p-6 overflow-auto">
-                            < Outlet />
+                            < Outlet context={{ currentBaby }}/>
                         </main>
                         <SelectBabyModal
                             open={selectBabyModalOpen}

@@ -6,4 +6,14 @@ export const ENDPOINTS = {
     baby: (id) => `${API_BASE_URL}/v1/users/${USER_ID}/babies/${id}`,
     events: (id) => `${API_BASE_URL}/v1/babies/${id}/events`,
     activity: `${API_BASE_URL}/v1/activity`,
+
+    // Aggregated reports
+    feedingReport: (id) => `${REPORTING_API_BASE_URL}/v1/reports/babies/${id}/feedings`,
+    sleepReport: (id) => `${REPORTING_API_BASE_URL}/v1/reports/babies/${id}/sleep`,
+    diaperReport: (id) => `${REPORTING_API_BASE_URL}/v1/reports/babies/${id}/diapers`,
+
+    // Detailed reports
+    feedingReportDetail: (id) => `${REPORTING_API_BASE_URL}/v1/reports/babies/${id}/feed/summary-detail`,
+    sleepReportDetail: (id) => `${REPORTING_API_BASE_URL}/v1/reports/babies/${id}/sleep/summary-detail`,
+    diaperReportDetail: (id) => `${REPORTING_API_BASE_URL}/v1/reports/babies/${id}/diaper/summary-detail`,
 }
