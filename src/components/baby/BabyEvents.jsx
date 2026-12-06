@@ -1,8 +1,5 @@
 import {
     Button,
-    Modal,
-    ModalHeader,
-    ModalBody,
     Table,
     TableHead,
     TableBody,
@@ -14,14 +11,12 @@ import { ENDPOINTS } from "../../config/endpoints.js"
 import { useState, useEffect, useCallback  } from 'react';
 import { useNavigate } from "react-router-dom"
 import EmptyEventState from "../EmptyEventState.jsx";
-import {formatDateWithWeekday, formatDateWithHoursMinutes, parseDate, formatDuration} from "../../utils/DateUtils.js"
+import {formatDateWithHoursMinutes, parseDate, formatDuration} from "../../utils/DateUtils.js"
 import { toTitleCase } from "../../utils/StringUtils.js"
-import EmptyBabyState from "../EmptyBabyState.jsx";
-import EventTypeSelector from "../../components/modals/eventForms/EventTypeSelector.jsx"
 import EventFormModal from "../../components/modals/EventFormModal.jsx"
 import DeleteEventModal from "../../components/modals/DeleteEventModal.jsx"
 
-export function BabyEvents({babyId, onEdit, onDelete}) {
+export function BabyEvents({babyId, onDelete}) {
     const [ events, setEvents ] = useState([]);
     const [ loading, setLoading ] = useState(true);
     const [ createOpen, setCreateOpen ] = useState(false);
