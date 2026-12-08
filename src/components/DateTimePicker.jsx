@@ -1,19 +1,21 @@
 import { Datepicker, Label } from "flowbite-react";
-import { useMemo } from "react";
 
 export function DateTimeSelector({ value, onChange }) {
-    const now = useMemo(() => new Date(), []);
+    const now = new Date();
 
     // Fallback to current time if value is undefined/null
-    const currentDateTime = value instanceof Date ? value : now;
+    const parsedDateTime = value ? new Date(value) : now;
+
+    const currentDateTime = Number.isNaN(parsedDateTime.getTime())
+        ? now
+        : parsedDateTime;
 
     // Extract variables
     const isToday = currentDateTime.toDateString() === now.toDateString();
     const currentFormattedTime = now.toTimeString().slice(0, 5); // "HH:MM"
 
-    const selectedFormattedTime = currentDateTime instanceof Date
-        ? currentDateTime.toTimeString().slice(0, 5)
-        : "00:00";
+    const selectedFormattedTime =
+        currentDateTime.toTimeString().slice(0, 5);
 
     const handleUpdate = (newDate, newTimeStr) => {
         if (!newDate) return;
@@ -24,8 +26,10 @@ export function DateTimeSelector({ value, onChange }) {
         const [hours, minutes] = finalTimeStr.split(":").map(Number);
         updated.setHours(hours, minutes, 0, 0);
 
-        if (updated > now) {
-            onChange(now);
+        const currentTime = new Date();
+
+        if (updated > currentTime) {
+            onChange(currentTime);
         } else {
             onChange(updated);
         }

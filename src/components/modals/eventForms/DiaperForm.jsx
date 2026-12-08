@@ -1,11 +1,15 @@
-import { Radio, Button, Label, TextInput, Textarea } from "flowbite-react"
-import { useState, useEffect } from "react"
+import { Radio, Button, Label, Textarea } from "flowbite-react"
+import { useState } from "react"
 import DateTimeSelector from "../../DateTimePicker.jsx";
 
 export function DiaperForm({ initialValues, onSave, isSubmitting, setStep, showBackButton, onCancelEdit  }) {
-    const [diaperType, setDiaperType] = useState(initialValues?.diaperType ?? "");
+    const [diaperType, setDiaperType] = useState(initialValues?.diaperType?.toLowerCase() ?? "");
     const [notes, setNotes] = useState(initialValues?.notes ?? "");
-    const [eventTime, setEventTime ] = useState(initialValues?.eventTime ?? new Date());
+    const [eventTime, setEventTime ] = useState(() =>
+        initialValues?.eventTime
+        ? new Date(initialValues.eventTime)
+        : new Date()
+    );
 
     const handleSave = (e) => {
         e.preventDefault();
@@ -67,7 +71,7 @@ export function DiaperForm({ initialValues, onSave, isSubmitting, setStep, showB
                             checked={diaperType === "mixed"}
                             onChange={(e) => setDiaperType(e.target.value)}
                         />
-                        <Label htmlFor="mid">Mixed</Label>
+                        <Label htmlFor="mixed">Mixed</Label>
                     </div>
                 </div>
 

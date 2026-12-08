@@ -36,64 +36,80 @@ export function EventFormModal({mode = "create", babyId, event = null, open, onC
             diaperType: payload.diaperType ?? "",
             startTime: payload.startTime ?? event.eventTime ?? "",
             endTime: payload.endTime ?? "",
-            eventTime: payload.eventTime ?? "",
+            eventTime: event.eventTime ?? "",
         };
     };
 
-    async function handleSave(data) {
-        const incomingTime = data.eventTime;
-
-        if (!data.eventTime) {
-            throw new Error("Event time is required")
+    const validateEventTimestamp = (timestamp) => {
+        if (!timestamp) {
+            throw new Error("Event time is required.");
         }
 
-        const finalTimestamp = incomingTime instanceof Date
-            ? incomingTime.toISOString()
-            : incomingTime
-                ? new Date(incomingTime).toISOString()
-                : new Date().toISOString();
+        const parsedTimestamp = timestamp instanceof Date
+            ? timestamp
+            : new Date(timestamp);
 
-        const finalNotes = data.notes.trim() === '' ? null: data.notes;
+        if (Number.isNaN(parsedTimestamp.getTime())) {
+            throw new Error("Event time is invalid.");
+        }
 
-        let request;
-        switch(eventType) {
-            case "FEEDING":
-                request = {
-                    eventType: "FEED",
-                    eventTime: finalTimestamp,
-                    payload: {
-                        feedingAmount: parseFloat(data.amount),
-                        notes: finalNotes,
-                    }
-                };
-                break;
-            case "SLEEP":
-                request = {
-                    eventType: "SLEEP",
-                    eventTime: finalTimestamp,
-                    payload: {
-                        sleepDurationMin: parseInt(data.amount, 10),
-                        notes: finalNotes,
-                        startTime: data.startTime,
-                        endTime: data.endTime,
-                    }
-                };
-                break;
-            case "DIAPER":
-                request = {
-                    eventType: "DIAPER",
-                    eventTime: finalTimestamp,
-                    payload: {
-                        diaperType: data.diaperType?.trim().toUpperCase(),
-                        notes: finalNotes,
-                    }
-                };
-                break;
+        if (parsedTimestamp > new Date()) {
+            throw new Error("Event time cannot be in the future.");
+        }
+
+        return parsedTimestamp.toISOString();
+    };
+
+    async function handleSave(data) {
+        if (isSubmitting) {
+            return;
         }
 
         setIsSubmitting(true);
 
         try {
+            const finalTimestamp =
+                validateEventTimestamp(data.eventTime);
+
+            const finalNotes =
+                data.notes.trim() === '' ? null : data.notes;
+
+            let request;
+            switch(eventType) {
+                case "FEEDING":
+                    request = {
+                        eventType: "FEED",
+                        eventTime: finalTimestamp,
+                        payload: {
+                            feedingAmount: parseFloat(data.amount),
+                            notes: finalNotes,
+                        }
+                    };
+                    break;
+                case "SLEEP":
+                    request = {
+                        eventType: "SLEEP",
+                        eventTime: finalTimestamp,
+                        payload: {
+                            sleepDurationMin: parseInt(data.amount, 10),
+                            notes: finalNotes,
+                            startTime: data.startTime,
+                            endTime: data.endTime,
+                        }
+                    };
+                    break;
+                case "DIAPER":
+                    request = {
+                        eventType: "DIAPER",
+                        eventTime: finalTimestamp,
+                        payload: {
+                            diaperType: data.diaperType?.trim().toUpperCase(),
+                            notes: finalNotes,
+                        }
+                    };
+                    break;
+        }
+
             // Determine HTTP method and construct target API endpoint
             const isEdit = mode === "edit";
             const requestBody = isEdit
@@ -106,7 +122,6 @@ export function EventFormModal({mode = "create", babyId, event = null, open, onC
                     eventTime: request.eventTime,
                     payload: request.payload
                 };
-
 
             const url = isEdit
                 ? `${ENDPOINTS.events(babyId)}/${event.id}`
@@ -167,8 +182,9 @@ export function EventFormModal({mode = "create", babyId, event = null, open, onC
                     />
                 )}
 
-                { step === 2 && eventType === "SLEEP" && (
+                {open && step === 2 && eventType === "SLEEP" && (
                     <SleepForm
+                        key={mode === "edit" ? `sleep-${event?.id}` : "sleep-create"}
                         initialValues={initialValues}
                         onSave={handleSave}
                         isSubmitting={isSubmitting}

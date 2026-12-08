@@ -1,7 +1,8 @@
-import { Radio, Button, Label, TextInput, Textarea } from "flowbite-react"
-import { useState, useEffect } from "react"
+import { Button, Label, TextInput, Textarea } from "flowbite-react"
+import { useState } from "react"
 import { DateTimeRangePicker } from "../../../components/DateTimeRangePicker.jsx"
 import { formatDuration } from "../../../utils/DateUtils.js"
+
 export function SleepForm({
     initialValues,
     onSave,
@@ -10,47 +11,75 @@ export function SleepForm({
     showBackButton,
     onCancelEdit
 }) {
-    const [amount, setAmount] = useState(initialValues?.amount ?? "");
     const [notes, setNotes] = useState(initialValues?.notes ?? "")
-    const [selectedDates, setSelectedDates] = useState({
-        start: initialValues?.startTime
-            ? new Date(initialValues.startTime)
-            : new Date(),
+    const [selectedDates, setSelectedDates] = useState(() => {
+        const now = new Date();
 
-        end: initialValues?.endTime
-            ? new Date(initialValues.endTime)
-            : new Date(Date.now() + 60 * 60 * 1000)
+        return {
+            start: initialValues?.startTime
+                ? new Date(initialValues.startTime)
+                : new Date(now.getTime() - 60 * 60 * 1000),
+
+            end: initialValues?.endTime
+                ? new Date(initialValues.endTime)
+                : now
+        };
     });
 
-    const isInvalidRange = selectedDates.end < selectedDates.start;
-    const durationMinutes = Math.round(
-        (selectedDates.end - selectedDates.start)/(1000 * 60)
+    const validateSleepRange = (start, end) => {
+        const now = new Date();
+
+        if (
+            !(start instanceof Date) ||
+            !(end instanceof Date) ||
+            Number.isNaN(start.getTime()) ||
+            Number.isNaN(end.getTime())
+        ) {
+            return "A valid start and end date are required.";
+        }
+
+        if (start > now || end > now) {
+            return "Sleep timestamps cannot be in the future.";
+        }
+
+        if (end <= start) {
+            return "End date and time must be after the start date and time.";
+        }
+
+        const durationMinutes = Math.round(
+            (end - start) / (1000 * 60)
+        );
+
+        if (durationMinutes <= 0) {
+            return "Sleep duration must be greater than zero minutes.";
+        }
+
+        return null;
+    };
+
+    const validationError = validateSleepRange(
+        selectedDates.start,
+        selectedDates.end
     );
 
-    const canSave =
-        !isInvalidRange &&
-        durationMinutes > 0 &&
-        !isSubmitting;
+    const durationMinutes = Math.round(
+        (selectedDates.end - selectedDates.start) / (1000 * 60)
+    );
 
-    useEffect(() => {
-        if (!initialValues) return;
-
-        setAmount(initialValues.amount ?? "");
-        setNotes(initialValues.notes ?? "");
-
-        setSelectedDates({
-            start: initialValues.startTime
-                ? new Date(initialValues.startTime)
-                : new Date(),
-
-            end: initialValues.endTime
-                ? new Date(initialValues.endTime)
-                : new Date(Date.now() + 60 * 60 * 1000)
-        });
-    }, [initialValues]);
+    const canSave = !validationError && !isSubmitting;
 
     const handleSave = (e) => {
         e.preventDefault();
+
+        const error = validateSleepRange(
+            selectedDates.start,
+            selectedDates.end
+        );
+
+        if (error || isSubmitting) {
+            return;
+        }
+
         onSave({
             amount: durationMinutes,
             notes,
@@ -59,7 +88,6 @@ export function SleepForm({
             endTime: selectedDates.end
         });
     };
-
 
     return (
         <form
@@ -73,16 +101,16 @@ export function SleepForm({
 
             <div>
                 <DateTimeRangePicker
-                    initialStartDate={selectedDates.start}
-                    initialEndDate={selectedDates.end}
+                    startDate={selectedDates.start}
+                    endDate={selectedDates.end}
                     onDateTimeChange={setSelectedDates}
                 />
 
-                { isInvalidRange &&
+                {validationError && (
                     <p className="mt-2 text-sm text-red-600">
-                        End date and time must be after the start date and time
+                        {validationError}
                     </p>
-                }
+                )}
             </div>
 
             <div className="space-y-4 mb-6 text-left">
@@ -93,7 +121,7 @@ export function SleepForm({
                     <TextInput
                         id="durationInput"
                         type="text"
-                        value={formatDuration(durationMinutes)}
+                        value={validationError ? "—" : formatDuration(durationMinutes)}
                         readOnly
                         disabled
                     />
@@ -144,20 +172,3 @@ export function SleepForm({
         </form>
     );
 }
-
-// function formatDuration(minutes) {
-//     if (minutes < 60) {
-//         return `${minutes} min`;
-//     }
-//
-//     const hours = Math.floor(minutes / 60);
-//     const remainingMinutes = minutes % 60;
-//
-//     if (remainingMinutes === 0) {
-//         return `${hours} hr`;
-//     }
-//
-//     return `${hours} hr ${remainingMinutes} min`;
-// }
-
-export default SleepForm;
