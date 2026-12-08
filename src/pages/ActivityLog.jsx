@@ -42,8 +42,6 @@ export function ActivityLog() {
         sort: "timestamp,descending"
     });
 
-    const currentDate = new Date();
-
     const groupedActivities = groupActivitiesByDate(activity)
 
     async function loadActivity(page, filters) {
@@ -142,7 +140,7 @@ export function ActivityLog() {
     }
 
     return(
-        <div className="max-w-5xl mx-auto p-6">
+        <div className="mx-auto w-full min-w-0 max-w-5xl p-4 lg:p-6">
             <div className="mb-10 flex flex-col gap-6 border-b border-gray-200/80 pb-6">
                 <div>
                     <h1 className="text-2xl font-bold text-gray-900 tracking-tight sm:text-3xl">
@@ -156,7 +154,7 @@ export function ActivityLog() {
                     </p>
                 </div>
 
-                <div className="flex flex-col gap-3 md:flex-row md:items-center">
+                <div className="grid grid-cols-1 gap-3 lf:grid-cols-2 xl:grid-cols-5 xl:items-center">
                     <select
                         value={draftFilters.type}
                         onChange={(event) =>
@@ -165,7 +163,7 @@ export function ActivityLog() {
                                 type: event.target.value
                             }))
                         }
-                        className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
+                        className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm xl:w-auto xl:justify-self-start"
                     >
                         <option value="">All Activities</option>
                         <option value="FEED">Feed</option>
@@ -276,14 +274,33 @@ export function ActivityLog() {
                                 </div>
                             ))}
                         </div>
+                        <div className="mt-8 border-t border-gray-100 pt-6">
 
-                        <div className="mt-8 flex justify-center border-t border-gray-100 pt-6 overflow-x-auto">
-                            <Pagination
-                                currentPage={pagination.page}
-                                totalPages={pagination.totalPages}
-                                onPageChange={onPageChange}
-                                showIcons
-                            />
+                            {/* Mobile and smaller tablets */}
+                            <div className="flex flex-col items-center gap-2 lg:hidden">
+                                <p className="text-sm text-gray-500">
+                                    Page {pagination.page} of {pagination.totalPages}
+                                </p>
+
+                                <Pagination
+                                    layout="navigation"
+                                    currentPage={pagination.page}
+                                    totalPages={pagination.totalPages}
+                                    onPageChange={onPageChange}
+                                    showIcons
+                                />
+                            </div>
+
+                            {/* Larger tablets and desktop */}
+                            <div className="hidden justify-center lg:flex">
+                                <Pagination
+                                    currentPage={pagination.page}
+                                    totalPages={pagination.totalPages}
+                                    onPageChange={onPageChange}
+                                    showIcons
+                                />
+                            </div>
+
                         </div>
                     </>
                 ) : (
