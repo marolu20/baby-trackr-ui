@@ -4,7 +4,7 @@ import { Button, Modal, ModalBody, ModalHeader } from "flowbite-react";
 import { HiOutlineExclamationCircle } from "react-icons/hi";
 import { ENDPOINTS } from "../../config/endpoints.js"
 
-export function DeleteBabyModal({baby, open, onClose, onDeleted}) {
+export function DeleteBabyModal({open, onClose, onDeleted}) {
     const { id } = useParams();
     const [isSubmitting, setIsSubmitting] = useState(false);
     const handleSubmit = async (e) => {
