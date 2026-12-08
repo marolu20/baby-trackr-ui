@@ -1,27 +1,24 @@
-import { useEffect, useState } from 'react';
 import { Label, Datepicker } from 'flowbite-react';
 import { HiOutlineClock } from 'react-icons/hi';
 
 export function DateTimeRangePicker({
-    initialStartDate,
-    initialEndDate,
+    startDate,
+    endDate,
     onDateTimeChange
 }) {
-    const [startDate, setStartDate] = useState(
-        initialStartDate ?? new Date()
-    );
-
-    const [endDate, setEndDate] = useState(
-        initialEndDate ?? (() => {
-            const oneHourLater = new Date();
-            oneHourLater.setHours(oneHourLater.getHours() + 1);
-            return oneHourLater;
-        })()
-    )
-
     const formatTimeToString = (dateObj) => {
         return dateObj.toTimeString().slice(0, 5);
     };
+
+    const now = new Date();
+
+    const currentFormattedTime = formatTimeToString(now);
+
+    const isStartToday =
+        startDate.toDateString() === now.toDateString();
+
+    const isEndToday =
+        endDate.toDateString() === now.toDateString();
 
     const handleEndUpdate = (newDate, newTimeStr) => {
         if (!newDate) return;
@@ -31,23 +28,17 @@ export function DateTimeRangePicker({
 
         updated.setHours(hours, minutes, 0, 0);
 
-        setEndDate(updated);
+        const currentTime = new Date();
+
+        if (updated > currentTime) {
+            updated.setTime(currentTime.getTime());
+        }
 
         onDateTimeChange?.({
             start: startDate,
             end: updated
         });
     };
-
-    useEffect(() => {
-        if (initialStartDate) {
-            setStartDate(new Date(initialStartDate));
-        }
-
-        if (initialEndDate) {
-            setEndDate(new Date(initialEndDate));
-        }
-    }, [initialStartDate, initialEndDate]);
 
     const handleStartUpdate = (newDate, newTimeStr) => {
         if (!newDate) return;
@@ -57,7 +48,11 @@ export function DateTimeRangePicker({
 
         updated.setHours(hours, minutes, 0, 0);
 
-        setStartDate(updated);
+        const currentTime = new Date();
+
+        if (updated > currentTime) {
+            updated.setTime(currentTime.getTime());
+        }
 
         onDateTimeChange?.({
             start: updated,
@@ -85,8 +80,11 @@ export function DateTimeRangePicker({
                     <div className="flex flex-row items-center gap-4 w-full">
                         <div className="flex-1 min-w-0">
                             <Datepicker
+                                maxDate={now}
                                 value={startDate}
-                                onChange={(date) => handleStartUpdate(date, formatTimeToString(startDate))}
+                                onChange={(date) =>
+                                    handleStartUpdate(date, formatTimeToString(startDate))
+                                }
                             />
                         </div>
 
@@ -100,6 +98,7 @@ export function DateTimeRangePicker({
                                 value={formatTimeToString(startDate)}
                                 onChange={(e) => handleStartUpdate(startDate, e.target.value)}
                                 required
+                                max={isStartToday ? currentFormattedTime : undefined}
                             />
                         </div>
                     </div>
@@ -113,8 +112,11 @@ export function DateTimeRangePicker({
                         <div className="flex-1 min-w-0">
                             <Datepicker
                                 minDate={startDate}
+                                maxDate={now}
                                 value={endDate}
-                                onChange={(date) => handleEndUpdate(date, formatTimeToString(endDate))}
+                                onChange={(date) =>
+                                    handleEndUpdate(date, formatTimeToString(endDate))
+                                }
                             />
                         </div>
 
@@ -128,6 +130,7 @@ export function DateTimeRangePicker({
                                 value={formatTimeToString(endDate)}
                                 onChange={(e) => handleEndUpdate(endDate, e.target.value)}
                                 required
+                                max={isEndToday ? currentFormattedTime : undefined}
                             />
                         </div>
                     </div>

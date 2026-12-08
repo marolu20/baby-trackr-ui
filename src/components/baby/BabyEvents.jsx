@@ -142,9 +142,10 @@ export function BabyEvents({babyId, onDelete}) {
                 return `${payload.feedingAmount} Ounces`;
             case "SLEEP":
                 return `${formatDuration(payload.sleepDuration)}`;
-            case "DIAPER":
+            case "DIAPER": {
                 const readableDiaperType = toTitleCase(payload.diaperType);
                 return `${readableDiaperType} Diaper Changed`;
+            }
             default:
                 return Object.values(payload).join(", ");
         }
@@ -156,7 +157,7 @@ export function BabyEvents({babyId, onDelete}) {
     }
 
     return (
-        <div className="w-full">
+        <div className="w-full min-w-0">
             <div className="mb-4 flex items-center justify-between">
                 <div>
                     <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
@@ -173,8 +174,8 @@ export function BabyEvents({babyId, onDelete}) {
                     View All Activity
                 </Button>
             </div>
-                <div className="w-full overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
-                <div className="overflow-x-auto">
+                <div className="w-full min-w-0 overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+                <div className="w-full overflow-x-auto">
                     <Table hoverable={true} className="w-full text-left text-sm">
                         <TableHead className="bg-gray-50/70 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:bg-gray-800/50 dark:text-gray-400">
                             <TableRow className="border-b border-gray-100 dark:border-gray-800">

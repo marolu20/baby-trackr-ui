@@ -9,6 +9,7 @@
     function RootLayout() {
         const [eventModalOpen, setEventModalOpen] = useState(false);
         const [selectBabyModalOpen, setSelectBabyModalOpen] = useState(false);
+        const [sidebarOpen, setSidebarOpen] = useState(false);
 
         const [babies, setBabies] = useState([]);
         const [currentBaby, setCurrentBaby] = useState(null);
@@ -57,24 +58,6 @@
                 setCurrentBaby(baby);
             }
         }, [location.pathname, location.search, babies]);
-    
-        async function loadBabies() {
-            try {
-                const response = await fetch(`${ENDPOINTS.babies}/babies`)
-                if (!response.ok) {
-                    throw new Error("No babies found")
-                }
-    
-                const data = await response.json();
-    
-                const babyList = Array.isArray(data) ? data : (data.babies ?? []);
-    
-                setBabies(babyList)
-    
-            } catch(error) {
-                console.error(error)
-            }
-        }
 
         useEffect(() => {
             async function loadBabies() {
@@ -100,33 +83,38 @@
             loadBabies();
         }, []);
     
-        useEffect(() => {
-            console.log("Current Baby:", currentBaby);
-        }, [currentBaby])
-
+        useEffect(() => {}, [currentBaby])
         return (
             <div className="flex h-screen">
-                <AppSideBar />
-                    <div className="flex flex-col flex-1">
-                        <AppNavigationBar
-                            currentBaby={currentBaby}
-                            babies={babies}
-                            onBabyChange={handleBabyChange}
-                            onLogEvent={handleLogEvent}
-                        />
-                        <main className="flex-1 p-6 overflow-auto">
-                            < Outlet context={{ currentBaby }}/>
-                        </main>
-                        <SelectBabyModal
-                            open={selectBabyModalOpen}
-                            onClose={() => setSelectBabyModalOpen(false)}
-                        />
-                        <EventFormModal
-                            open={eventModalOpen}
-                            onClose={() => setEventModalOpen(false)}
-                            babyId={currentBaby?.id}
-                        />
-                    </div>
+                <AppSideBar
+                    open={sidebarOpen}
+                    onClose={() => setSidebarOpen(false)}
+                />
+
+                <div className="flex min-w-0 flex-1 flex-col">
+                    <AppNavigationBar
+                        currentBaby={currentBaby}
+                        babies={babies}
+                        onBabyChange={handleBabyChange}
+                        onLogEvent={handleLogEvent}
+                        onMenuClick={() => setSidebarOpen(true)}
+                    />
+
+                    <main className="min-w-0 flex-1 overflow-auto p-4 md:p-6">
+                        <Outlet context={{ currentBaby }} />
+                    </main>
+
+                    <SelectBabyModal
+                        open={selectBabyModalOpen}
+                        onClose={() => setSelectBabyModalOpen(false)}
+                    />
+
+                    <EventFormModal
+                        open={eventModalOpen}
+                        onClose={() => setEventModalOpen(false)}
+                        babyId={currentBaby?.id}
+                    />
+                </div>
             </div>
         );
     }

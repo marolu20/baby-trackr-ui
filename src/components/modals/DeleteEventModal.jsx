@@ -1,9 +1,6 @@
-import {
-    Button, Modal, ModalHeader, ModalBody} from "flowbite-react";
-import { useState, useEffect, useCallback  } from 'react';
+import { Button, Modal, ModalHeader, ModalBody } from "flowbite-react";
 
 function DeleteEventModal({ show, onClose, eventId, onSubmit }) {
-    const [deleteModalOpen, setDeleteModalOpen] = useState(false);
     return(
         <Modal show={show} onClose={onClose} size="md" popup={true}>
             <ModalHeader />

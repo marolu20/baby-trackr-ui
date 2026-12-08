@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Button, Modal } from "flowbite-react";
+import { Button } from "flowbite-react";
 import { HiPlus } from "react-icons/hi";
-import { Link, useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ENDPOINTS } from "../config/endpoints.js"
 import { BabyFormModal } from "../components/modals/BabyFormModal.jsx"
-import {formatDate, formatDateWithHoursMinutes} from "../utils/dateUtils.js";
+import { formatDateWithHoursMinutes} from "../utils/dateUtils.js";
 import EmptyBabyState from "../components/EmptyBabyState"
 
 export function BabyListPage() {

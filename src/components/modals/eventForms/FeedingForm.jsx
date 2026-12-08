@@ -1,4 +1,4 @@
-import { Radio, Button, Label, TextInput, Textarea } from "flowbite-react"
+import { Button, Label, TextInput, Textarea } from "flowbite-react"
 import { useState } from "react"
 import DateTimeSelector from "../../DateTimePicker.jsx";
 
@@ -11,8 +11,54 @@ export function FeedingForm({ initialValues, onSave, isSubmitting, setStep, show
             : new Date()
     );
 
+    const validateFeedingAmount = (amount) => {
+        const numericAmount = Number(amount);
+
+        if (!Number.isFinite(numericAmount) || numericAmount < 0.1) {
+            return "Feeding amount must be at least 0.1 oz.";
+        }
+
+        if (Math.abs(numericAmount * 10 - Math.round(numericAmount * 10)) > 1e-9) {
+            return "Feeding amount must be in 0.1 oz increments.";
+        }
+
+        return null;
+    };
+
+    const validateEventTime = (eventTime) => {
+        if (
+            !(eventTime instanceof Date) ||
+            Number.isNaN(eventTime.getTime())
+        ) {
+            return "A valid date and time are required.";
+        }
+
+        if (eventTime > new Date()) {
+            return "Feeding date and time cannot be in the future.";
+        }
+
+        return null;
+    };
+
+    const amountError = validateFeedingAmount(amount);
+    const timestampError = validateEventTime(eventTime);
+
+    const canSave =
+        !amountError &&
+        !timestampError &&
+        !isSubmitting;
+
     const handleSave = (e) => {
         e.preventDefault();
+
+        if (
+            validateFeedingAmount(amount) ||
+            validateEventTime(eventTime) ||
+            isSubmitting
+        ) {
+            return;
+        }
+
         onSave({
             amount: Number(amount),
             notes,
@@ -37,6 +83,12 @@ export function FeedingForm({ initialValues, onSave, isSubmitting, setStep, show
                         value={eventTime}
                         onChange={setEventTime}
                     />
+
+                    {timestampError && (
+                        <p className="mt-2 text-sm text-red-600">
+                            {timestampError}
+                        </p>
+                    )}
                 </div>
 
                 <div>
@@ -46,13 +98,20 @@ export function FeedingForm({ initialValues, onSave, isSubmitting, setStep, show
                     <TextInput
                         id="amountInput"
                         type="number"
-                        step="0.5"    // Allows parents to log half ounces (e.g. 3.5 oz)
-                        min="0"
+                        step="0.1"
+                        min="0.1"
                         placeholder="0"
                         required
                         value={amount}
                         onChange={(e) => setAmount(e.target.value)}
                     />
+
+                    {amount !== "" && amountError && (
+                        <p className="mt-2 text-sm text-red-600">
+                            {amountError}
+                        </p>
+                    )}
+
                 </div>
 
                 <div>
@@ -75,7 +134,7 @@ export function FeedingForm({ initialValues, onSave, isSubmitting, setStep, show
                 <Button
                     type="submit"
                     color="blue"
-                    disabled={isSubmitting || !amount}
+                    disabled={!canSave}
                     className="w-full"
                 >
                     {isSubmitting ? 'Saving...' : 'Save'}

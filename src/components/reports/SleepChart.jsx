@@ -1,14 +1,23 @@
 import { ResponsiveLine } from "@nivo/line";
 import { formatChartDate } from "../../utils/DateUtils.js";
 import { useState } from "react";
-import { getXAxisTickValues, getYAxisTickValues } from "../../utils/ChartUtils.js";
+import {
+    getXAxisTickValues,
+    getYAxisTickValues,
+    getResponsiveChartConfig
+} from "../../utils/ChartUtils.js";
 import EmptyChartState from "./EmptyChartState.jsx";
 import ReportSelect from "./ReportSelect.jsx";
 import ReportChartTooltip from "./ReportChartTooltip.jsx";
 import { REPORT_CHART_THEME } from "../../config/chartConfig.js";
+import useResponsiveChart from "../../hooks/useResponsiveChart.js";
 
 export default function SleepChart({ buckets, granularity }) {
     const [metric, setMetric] = useState("totalSleepMinutes");
+
+    const { chartRef, chartWidth } = useResponsiveChart();
+
+    const chartConfig = getResponsiveChartConfig(chartWidth);
 
     const chartData = [
         {
@@ -20,7 +29,11 @@ export default function SleepChart({ buckets, granularity }) {
         }
     ];
 
-    const tickValues = getXAxisTickValues(buckets);
+    const tickValues = getXAxisTickValues(
+        buckets,
+        chartConfig.maxTicks
+    );
+
     const yTickValues = getYAxisTickValues(buckets, metric);
 
     const hasActivity = buckets.some(
@@ -55,7 +68,7 @@ export default function SleepChart({ buckets, granularity }) {
                 />
             </div>
 
-            <div className="h-[320px] w-full">
+            <div ref={chartRef} className="h-[320px] w-full">
                 {hasActivity ? (
                     <ResponsiveLine
                         data={chartData}
@@ -68,12 +81,7 @@ export default function SleepChart({ buckets, granularity }) {
                                 ? 1
                                 : "auto"
                         }}
-                        margin={{
-                            top: 30,
-                            right: 30,
-                            bottom: 60,
-                            left: 60
-                        }}
+                        margin={chartConfig.margin}
                         colors={["#6366f1"]}
                         lineWidth={3}
                         pointSize={8}

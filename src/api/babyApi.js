@@ -6,12 +6,10 @@ export async function getBaby(babyId) {
         const response = await axios.get(ENDPOINTS.baby(babyId));
         return response.data;
     } catch (error) {
-        if (error.message === "NOT_FOUND") {
-            setBaby(null)
-            setHasBaby(false)
-        } else {
-            throw error;
+        if (error.response?.status === 404) {
+            return null;
         }
+        throw error;
     }
 }
 

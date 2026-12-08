@@ -1,14 +1,28 @@
 import { ResponsiveBar } from "@nivo/bar";
 import { formatChartDate } from "../../utils/DateUtils.js";
-import { getXAxisTickValues, getYAxisTickValues } from "../../utils/ChartUtils.js";
+import {
+    getXAxisTickValues,
+    getYAxisTickValues,
+    getResponsiveChartConfig
+} from "../../utils/ChartUtils.js";
 import EmptyChartState from "./EmptyChartState.jsx";
 import ReportChartTooltip from "./ReportChartTooltip.jsx";
 import { REPORT_CHART_THEME, DIAPER_CATEGORIES } from "../../config/chartConfig.js";
+import useResponsiveChart from "../../hooks/useResponsiveChart.js";
+import ReportChartLegend from "./ReportChartLegend.jsx";
 
 export default function DiaperChart({ buckets, granularity }) {
     const keys = Object.keys(DIAPER_CATEGORIES);
 
-    const tickValues = getXAxisTickValues(buckets);
+    const { chartRef, chartWidth } = useResponsiveChart();
+
+    const chartConfig = getResponsiveChartConfig(chartWidth);
+
+    const tickValues = getXAxisTickValues(
+        buckets,
+        chartConfig.maxTicks
+    );
+
     const yTickValues = getYAxisTickValues(buckets, "totalDiaperChanges");
 
     const hasActivity = buckets.some(
@@ -30,7 +44,7 @@ export default function DiaperChart({ buckets, granularity }) {
                 </div>
             </div>
 
-            <div className="h-[350px] w-full">
+            <div ref={chartRef} className="h-[350px] w-full">
                 {hasActivity ? (
                     <ResponsiveBar
                         data={buckets}
@@ -40,12 +54,7 @@ export default function DiaperChart({ buckets, granularity }) {
                         indexBy="date"
                         groupMode="stacked"
                         borderRadius={0}
-                        margin={{
-                            top: 30,
-                            right: 30,
-                            bottom: 90,
-                            left: 60
-                        }}
+                        margin={chartConfig.margin}
                         padding={0.4}
                         colors={({ id }) => DIAPER_CATEGORIES[id].color}
                         enableLabel={false}
@@ -62,24 +71,6 @@ export default function DiaperChart({ buckets, granularity }) {
                         }}
                         theme={REPORT_CHART_THEME}
                         gridYValues={yTickValues}
-                        legends={[
-                            {
-                                dataFrom: "keys",
-                                anchor: "bottom",
-                                direction: "row",
-                                translateY: 60,
-                                itemsSpacing: 12,
-                                itemWidth: 65,
-                                itemHeight: 20,
-                                symbolSize: 12,
-                                symbolShape: "circle",
-                                data: keys.map(key => ({
-                                    id: key,
-                                    label: DIAPER_CATEGORIES[key].label,
-                                    color: DIAPER_CATEGORIES[key].color
-                                }))
-                            }
-                        ]}
                         tooltip={({ id, indexValue, value, color }) => (
                             <ReportChartTooltip
                                 date={formatChartDate(indexValue, granularity)}
@@ -98,6 +89,9 @@ export default function DiaperChart({ buckets, granularity }) {
                     />
                 )}
             </div>
+            {hasActivity && (
+                <ReportChartLegend categories={DIAPER_CATEGORIES} />
+            )}
         </div>
     );
 }

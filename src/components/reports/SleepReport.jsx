@@ -30,7 +30,7 @@ export default function SleepReport({ babyId, period, granularity }) {
                 if (!ignore) {
                     setReport(data);
                 }
-            } catch (error) {
+            } catch {
                 if (!ignore) {
                     setError("Unable to load sleep report.");
                 }

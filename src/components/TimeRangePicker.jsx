@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Label } from 'flowbite-react';
-import { HiOutlineCalendar } from 'react-icons/hi'
+import { HiOutlineClock } from 'react-icons/hi';
 
 export function TimeRangePicker({ onTimeChange }) {
     const [startTime, setStartTime] = useState('12:00');

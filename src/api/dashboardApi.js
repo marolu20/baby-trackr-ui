@@ -6,7 +6,7 @@ export async function getDashboard(babyId) {
     try {
         const response = await axios.get(ENDPOINTS.dashboard(babyId));
         return response.data;
-    } catch (error) {
+    } catch {
         throw new Response("Baby Not Found", { status: 404 });
     }
 
