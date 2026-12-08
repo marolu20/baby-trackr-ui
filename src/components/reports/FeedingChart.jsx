@@ -1,16 +1,29 @@
 import { ResponsiveBar } from "@nivo/bar";
 import { formatChartDate } from "../../utils/DateUtils.js";
 import { useState } from "react";
-import { getXAxisTickValues, getYAxisTickValues } from "../../utils/ChartUtils.js";
+import {
+    getXAxisTickValues,
+    getYAxisTickValues,
+    getResponsiveChartConfig
+} from "../../utils/ChartUtils.js";
 import EmptyChartState from "./EmptyChartState.jsx";
 import ReportSelect from "./ReportSelect.jsx";
 import ReportChartTooltip from "./ReportChartTooltip.jsx";
 import { REPORT_CHART_THEME } from "../../config/chartConfig.js";
+import useResponsiveChart from "../../hooks/useResponsiveChart.js";
 
 export default function FeedingChart({ buckets, granularity }) {
     const [metric, setMetric] = useState("totalOunces");
 
-    const tickValues = getXAxisTickValues(buckets);
+    const { chartRef, chartWidth } = useResponsiveChart();
+
+    const chartConfig = getResponsiveChartConfig(chartWidth);
+
+    const tickValues = getXAxisTickValues(
+        buckets,
+        chartConfig.maxTicks
+    );
+
     const yTickValues = getYAxisTickValues(buckets, metric);
 
     const hasActivity = buckets.some(
@@ -45,7 +58,8 @@ export default function FeedingChart({ buckets, granularity }) {
                 />
             </div>
 
-            <div className="h-[320px] w-full">
+            <div ref={chartRef} className="h-[320px] w-full">
+
                 {hasActivity ? (
                     <ResponsiveBar
                         data={buckets}
@@ -54,12 +68,7 @@ export default function FeedingChart({ buckets, granularity }) {
                         keys={[metric]}
                         indexBy="date"
                         borderRadius={4}
-                        margin={{
-                            top: 30,
-                            right: 30,
-                            bottom: 60,
-                            left: 60
-                        }}
+                        margin={chartConfig.margin}
                         padding={0.4}
                         colors={["#3b82f6"]}
                         enableLabel={false}
