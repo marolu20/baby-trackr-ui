@@ -99,9 +99,9 @@ export function BabyFormModal({
             <Modal show={open} size="md" onClose={onClose} popup>
 
                     <ModalHeader />
-                    <ModalBody>
-                        <form onSubmit={handleSubmit} className="bg-white p-6 rounded-lg shadow-md w-96 space-y-4">
-                            <div className="space-y-6">
+                    <ModalBody className="overflow-visible">
+                        <form onSubmit={handleSubmit} className="w-full min-w-0 space-y-4">
+                            <div className="space-y-4 sm:space-y-6">
                                 <h3 className="text-xl font-medium text-gray-900 dark:text-white">
                                     {isEdit ? "Edit Baby" : "Create Baby"}
                                 </h3>
