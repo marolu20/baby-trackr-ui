@@ -1,5 +1,5 @@
 import {
-    HiChartPie,
+    HiOutlineHome,
     HiUser,
     HiDocumentReport,
     HiTrendingUp,
@@ -19,7 +19,7 @@ export function AppSideBar({ open, onClose }) {
         const inactiveClass = "text-gray-600 hover:bg-gray-100 hover:text-gray-900";
         return `${baseClass} ${currentPath === path ? activeClass : inactiveClass}`;
     };
-    console.log("AppSideBar rendering", open);
+
     return (
         <>
             {open && (
@@ -63,12 +63,12 @@ export function AppSideBar({ open, onClose }) {
 
                     <nav className="space-y-1.5">
                         <Link
-                            to="/dashboard"
-                            className={getLinkClass("/dashboard")}
+                            to="/home"
+                            className={getLinkClass("/home")}
                             onClick={onClose}
                         >
-                            <HiChartPie className="h-5 w-5 opacity-80"/>
-                            <span>Dashboard</span>
+                            <HiOutlineHome className="h-5 w-5 opacity-80"/>
+                            <span>Home</span>
                         </Link>
 
                         <Link
