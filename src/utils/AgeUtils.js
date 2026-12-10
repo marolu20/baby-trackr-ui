@@ -2,23 +2,37 @@ export function getAgeDisplay(baby) {
     if (!baby) return '';
     const { ageMonths, ageWeeks, ageYears, birthDate } = baby;
 
-    let calculatedDays = 0;
+    let calculatedDays = null;
+
     if (birthDate) {
-        const birth = new Date(birthDate);
+        const birth = new Date(`${birthDate}T00:00:00Z`);
         const today = new Date();
 
-        birth.setHours(0, 0, 0, 0);
-        today.setHours(0, 0, 0, 0);
+        const todayDate = Date.UTC(
+            today.getFullYear(),
+            today.getMonth(),
+            today.getDate()
+        );
 
-        const differenceInTime = today.getTime() - birth.getTime();
-        calculatedDays = Math.floor(differenceInTime / (1000 * 60 * 60 * 24));
+        const differenceInTime = todayDate - birth.getTime();
+
+        if (Number.isFinite(differenceInTime)) {
+            calculatedDays = Math.floor(
+                differenceInTime / (1000 * 60 * 60 * 24)
+            );
+        }
     }
 
     if (ageMonths === 0 && ageWeeks === 0 && ageYears === 0) {
-        if (calculatedDays > 0) {
-            return `${calculatedDays} Day${calculatedDays > 1 ? 's' : ''}`;
+        if (calculatedDays === null || calculatedDays < 0) {
+            return "Age unavailable";
         }
-        return "0 Weeks";
+
+        if (calculatedDays === 0) {
+            return "Newborn";
+        }
+
+        return `${calculatedDays} Day${calculatedDays > 1 ? 's' : ''}`;
     }
 
     if (ageYears >= 1 || ageMonths > 12) {
@@ -31,10 +45,6 @@ export function getAgeDisplay(baby) {
 
     if (ageMonths > 0) {
         return `${ageMonths} Month${ageMonths > 1 ? 's' : ''}`;
-    }
-
-    if (ageWeeks === 0 && calculatedDays > 0) {
-        return `${calculatedDays} Day${calculatedDays > 1 ? 's' : ''}`;
     }
 
     return `${ageWeeks} Week${ageWeeks > 1 ? 's' : ''}`;
