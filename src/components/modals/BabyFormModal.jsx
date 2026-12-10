@@ -76,17 +76,23 @@ export function BabyFormModal({
                 body: JSON.stringify(payload),
             });
 
-
-
             if (!response.ok) {
-                throw new Error('Failed to update backend');
+                throw new Error("Failed to update backend");
             }
 
-            if (onSaved) {
-                await onSaved()
+            if (isEdit) {
+                if (onSaved) {
+                    await onSaved();
+                }
+            } else {
+                const savedBaby = await response.json();
+
+                if (onSaved) {
+                    await onSaved(savedBaby);
+                }
             }
+
             onClose();
-
         } catch (error) {
             console.error("Error updating baby profile:", error);
             alert("Something went wrong. Please try again.");

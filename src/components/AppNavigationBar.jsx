@@ -7,7 +7,14 @@ import {
 } from "react-icons/hi";
 import { LuBaby } from "react-icons/lu";
 
-export function AppNavigationBar({ babies, currentBaby, onBabyChange, onLogEvent, onMenuClick }) {
+export function AppNavigationBar({
+     babies,
+     currentBaby,
+     onBabyChange,
+     onLogEvent,
+     onMenuClick,
+     onAddBaby
+}) {
     return (
         <Navbar
             fluid
@@ -55,7 +62,7 @@ export function AppNavigationBar({ babies, currentBaby, onBabyChange, onLogEvent
 
                         ))}
                         <DropdownDivider />
-                            <DropdownItem
+                            <DropdownItem onClick={onAddBaby}
                                 className="text-blue-600 font-medium hover:bg-blue-50 dark:hover:bg-blue-900/20"
                             >
                                 + Add New Baby
