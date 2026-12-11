@@ -20,7 +20,6 @@ function Dashboard() {
     }
 
     useEffect(() => {
-        console.log("Dashboard listener REGISTERED")
         loadDashboard();
 
         function handleRefresh() {
@@ -34,7 +33,6 @@ function Dashboard() {
         window.addEventListener("eventDataChanged", handleRefresh);
 
         return () => {
-            console.log("Dashboard listener REMOVED")
             window.removeEventListener("eventDataChanged", handleRefresh);
         }
     }, [id]);

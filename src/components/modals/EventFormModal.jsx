@@ -141,7 +141,6 @@ export function EventFormModal({mode = "create", babyId, event = null, open, onC
                 throw new Error(await response.text());
             }
 
-            console.log("Dispatching eventDataChanged");
             window.dispatchEvent(new Event("eventDataChanged"));
 
             setStep(1);

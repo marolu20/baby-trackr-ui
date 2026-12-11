@@ -108,3 +108,28 @@ export async function getDiaperReportDetail(
 
     return response.data;
 }
+
+export async function getDailyAverageReports(
+    babyId,
+    startDate,
+    endDate
+) {
+    const [feedingReport, sleepReport, diaperReport] =
+        await Promise.all([
+            getFeedingReportDetail(
+                babyId, "CUSTOM", null, startDate, endDate
+            ),
+            getSleepReportDetail(
+                babyId, "CUSTOM", null, startDate, endDate
+            ),
+            getDiaperReportDetail(
+                babyId, "CUSTOM", null, startDate, endDate
+            )
+        ]);
+
+    return {
+        feedingReport,
+        sleepReport,
+        diaperReport
+    };
+}

@@ -78,8 +78,6 @@ export default function HistoricalReportFilters({
                             id="historical-end-date"
                             value={toDateObject(endDate)}
                             onChange={selectedDate => {
-                                console.log("Selected end date:", selectedDate);
-                                console.log("Converted end date:", toDateString(selectedDate));
                                 onEndDateChange(toDateString(selectedDate));
                             }}
                             minDate={toDateObject(startDate) ?? undefined}

@@ -128,3 +128,115 @@ export function formatReportDate(date) {
         timeZone: "UTC"
     });
 }
+
+export function getDailyAverageDateRange(createdOn, referenceDate = new Date()) {
+    const registrationDate = parseDate(createdOn);
+    const today = parseDate(referenceDate);
+
+    if (!registrationDate || !today) return null;
+
+    const registrationDay = new Date(
+        registrationDate.toISOString().split("T")[0]
+    );
+
+    const todayDate = new Date(
+        today.toISOString().split("T")[0]
+    );
+
+    const sevenDaysAgo = new Date(todayDate);
+    sevenDaysAgo.setUTCDate(sevenDaysAgo.getUTCDate() - 7);
+
+    const yesterday = new Date(todayDate);
+    yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+
+    const startDate = new Date(
+        Math.max(registrationDay.getTime(), sevenDaysAgo.getTime())
+    );
+
+    if (startDate > yesterday) return null;
+
+    const numberOfDays =
+        (yesterday.getTime() - startDate.getTime()) /
+        (24 * 60 * 60 * 1000) + 1;
+
+    return {
+        startDate: startDate.toISOString().split("T")[0],
+        endDate: yesterday.toISOString().split("T")[0],
+        numberOfDays
+    };
+}
+function getActivityDateLabel(date, referenceDate) {
+
+    const yesterday = new Date(referenceDate);
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    if (date.toDateString() === referenceDate.toDateString()) {
+        return "Today";
+    }
+
+    if (date.toDateString() === yesterday.toDateString()) {
+        return "Yesterday";
+    }
+
+    const options = {
+        month: "short",
+        day: "numeric"
+    };
+
+    if (date.getFullYear() !== referenceDate.getFullYear()) {
+        options.year = "numeric";
+    }
+
+    return date.toLocaleDateString("en-US", options);
+}
+
+function formatActivityTime(date) {
+
+    return date.toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+    });
+}
+
+export function formatActivityTimestamp(
+    timestamp,
+    referenceDate = new Date()
+) {
+
+    const date = parseDate(timestamp);
+
+    if (!date) return "N/A";
+
+    const dateLabel = getActivityDateLabel(date, referenceDate);
+    const time = formatActivityTime(date);
+
+    return `${dateLabel}, ${time}`;
+}
+
+export function formatActivityTimeRange(
+    startTime,
+    endTime,
+    referenceDate = new Date()
+) {
+
+    const start = parseDate(startTime);
+    const end = parseDate(endTime);
+
+    if (!start || !end) return "N/A";
+
+    const sameDay =
+        start.toDateString() === end.toDateString();
+
+    if (sameDay) {
+
+        const dateLabel = getActivityDateLabel(
+            start,
+            referenceDate
+        );
+
+        return `${dateLabel}, ${formatActivityTime(start)} – ${formatActivityTime(end)}`;
+    }
+
+    return `${formatActivityTimestamp(start, referenceDate)} – ${formatActivityTimestamp(end, referenceDate)}`;
+}

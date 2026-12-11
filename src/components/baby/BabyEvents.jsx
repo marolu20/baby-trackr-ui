@@ -78,7 +78,6 @@ export function BabyEvents({babyId, onDelete}) {
     async function deleteEvent(eventId) {
         if (!eventId) return;
         try {
-            console.log("Deleting event Id", eventId);
             const response = await fetch(`${ENDPOINTS.events(babyId)}/${eventId}`, {
                 method: "DELETE",
                 headers: {

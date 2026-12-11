@@ -1,52 +1,59 @@
-import { useState, useEffect } from 'react';
-import { Button } from "flowbite-react";
+import { Button, Spinner } from "flowbite-react";
 import { HiPlus } from "react-icons/hi";
-import { Link } from 'react-router-dom';
-import { ENDPOINTS } from "../config/endpoints.js"
-import { BabyFormModal } from "../components/modals/BabyFormModal.jsx"
+import { Link, useOutletContext } from 'react-router-dom';
 import { formatDateWithHoursMinutes} from "../utils/dateUtils.js";
 import EmptyBabyState from "../components/EmptyBabyState"
+import { getAgeDisplay } from "../utils/AgeUtils.js";
 
 export function BabyListPage() {
 
-    const [babies, setBabies] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [createOpen, setCreateOpen ] = useState(false)
+    const {
+        babies,
+        babiesLoading,
+        babiesError,
+        loadBabies,
+        handleAddBaby
+    } = useOutletContext();
 
-    async function loadBabies() {
-        try {
-            const response = await fetch(`${ENDPOINTS.babies}/babies`)
-            if (!response.ok) {
-                throw new Error("No babies found");
-            }
-            const data = await response.json();
-            setBabies(Array.isArray(data) ? data : data.babies ?? []);
-        } catch(error) {
-            console.error(error)
-        } finally {
-            setLoading(false)
-        }
+    if (babiesLoading) {
+        return (
+            <div className="flex min-h-[300px] flex-col
+                items-center justify-center gap-3">
+
+                <Spinner aria-label="Loading baby profiles" />
+
+                <p className="text-sm text-gray-500">
+                    Loading profiles...
+                </p>
+            </div>
+        );
     }
 
-    useEffect(() => {
-        loadBabies();
-    }, []);
+    if (babiesError) {
+        return (
+            <div className="flex min-h-[300px] flex-col
+                items-center justify-center gap-3
+                rounded-xl border border-gray-200
+                bg-white p-6 text-center">
 
-    if (loading) return <div className="p-6 text-center text-sm text-gray-500">Loading profiles...</div>;
+                <h2 className="text-lg font-semibold text-gray-900">
+                    Unable to load baby profiles
+                </h2>
+
+                <p className="text-sm text-gray-500">
+                    Please try again.
+                </p>
+
+                <Button color="blue" onClick={loadBabies}>
+                    Retry
+                </Button>
+            </div>
+        );
+    }
 
     if (babies.length === 0) {
         return (
-            <>
-                <EmptyBabyState
-                    onCreateClick={() => setCreateOpen(true)}
-                />
-                <BabyFormModal
-                    mode="create"
-                    open={createOpen}
-                    onClose={() => setCreateOpen(false)}
-                    onSaved={loadBabies}
-                />
-            </>
+            <EmptyBabyState onCreateClick={handleAddBaby} />
         );
     }
 
@@ -83,7 +90,7 @@ export function BabyListPage() {
                             <div className="flex justify-between">
                                 <span>Age</span>
                                 <span className="font-medium text-gray-900 dark:text-white">
-                                  {Math.floor(baby.ageMonths / 12)}y {baby.ageMonths % 12}m
+                                    {getAgeDisplay(baby)}
                                 </span>
                             </div>
                             <div className="flex justify-between">
@@ -103,19 +110,12 @@ export function BabyListPage() {
             <div className="pt-8">
                 <Button
                     color="blue"
-                    size="md"
                     className="shadow-sm shadow-blue-500/10 font-semibold"
-                    onClick={() => setCreateOpen(true)}
+                    onClick={handleAddBaby}
                 >
                     <HiPlus className="mr-2 h-5 w-5" />
                     Add Baby
                 </Button>
-                <BabyFormModal
-                    mode="create"
-                    open={createOpen}
-                    onClose={() => setCreateOpen(false)}
-                    onSaved={loadBabies}
-                />
             </div>
         </div>
     );
