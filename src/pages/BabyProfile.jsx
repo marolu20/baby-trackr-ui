@@ -2,9 +2,10 @@ import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Card } from "flowbite-react";
 import { Button } from "flowbite-react";
-import { LiaUserCircle } from "react-icons/lia";
+import { LuBaby } from "react-icons/lu";
+import { HiOutlinePencil } from "react-icons/hi";
 import { ProfileField } from "../components/ProfileField.jsx"
-import { formatDate, formatDateWithHoursMinutes } from "../utils/DateUtils.js"
+import { formatDate } from "../utils/DateUtils.js";
 import { BabyFormModal } from "../components/modals/BabyFormModal.jsx"
 import { DeleteBabyModal } from "../components/modals/DeleteBabyModal.jsx";
 import { getAgeDisplay } from "../utils/AgeUtils.js";
@@ -23,77 +24,124 @@ export function BabyProfile({baby, loadBaby}) {
         );
     }
 
+    const age = getAgeDisplay(baby);
+
+    const ageLabel = age === "Newborn" || age === "Age unavailable"
+        ? age
+        : `${age.toLowerCase()} old`;
+
     return (
-        <Card className="max-w-3x1">
-            <div className="mb-8 flex items-center justify-between">
-                <h4 className="text-gray-400">Created on {formatDateWithHoursMinutes(baby.createdOn)}</h4>
-            </div>
-            <div className="mt-1 flex items-center gap-2">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-100">
-                    <LiaUserCircle className="h-12 w-12 text-blue-600" />
-                </div>
-                <h1 className="text-2xl font-bold">
-                    {baby.firstName}
-                </h1>
-            </div>
+        <div className="w-full max-w-3xl space-y-6">
+            <Card className="w-full rounded-xl border border-gray-200 bg-white shadow-sm">
+                <header className="flex flex-col gap-4 border-b border-gray-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex min-w-0 items-center gap-4">
+                        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600 sm:h-20 sm:w-20">
+                            <LuBaby className="h-8 w-8 sm:h-10 sm:w-10" />
+                        </div>
+
+                        <div className="min-w-0">
+                            <h1 className="break-words text-2xl
+                        font-semibold text-gray-900"
+                            >
+                                {baby.firstName} {baby.lastName}
+                            </h1>
+
+                            <p className="mt-1 text-sm text-gray-600">
+                                {ageLabel}
+                            </p>
+                        </div>
+                    </div>
+                    <Button
+                        color="blue"
+                        className="shrink-0 self-start font-medium sm:self-center"
+                        onClick={() => setEditOpen(true)}
+                    >
+                        <HiOutlinePencil className="mr-2 h-4 w-4" />
+                        Edit Profile
+                    </Button>
+            </header>
 
 
-                <div className="divide-y divide-gray-200">
-                    <ProfileField
-                        label="Full Name"
-                        value={`${baby.firstName} ${baby.lastName}`}
-                    />
+                <section className="space-y-5">
+                    <h2 className="text-lg font-semibold text-gray-900">
+                        Personal Information
+                    </h2>
 
-                    <ProfileField
-                        label="Nickname"
-                        value={baby.nickname || "N/A" }
-                    />
+                    <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+                        <ProfileField
+                            label="Full name"
+                            value={`${baby.firstName} ${baby.lastName}`}
+                        />
 
-                    <ProfileField
-                        label="Gender"
-                        value={baby.sex.charAt(0)+ baby.sex.slice(1).toLowerCase()}
-                    />
+                        <ProfileField
+                            label="Nickname"
+                            value={baby.nickname || "N/A"}
+                        />
 
-                    <ProfileField
-                        label="Birthday"
-                        value={formatDate(baby.birthDate)}
-                    />
+                        <ProfileField
+                            label="Birthday"
+                            value={formatDate(baby.birthDate)}
+                        />
 
-                    <ProfileField
-                        label="Age"
-                        value={getAgeDisplay(baby)}
-                    />
-                </div>
+                        <ProfileField
+                            label="Gender"
+                            value={baby.sex.charAt(0) +
+                                baby.sex.slice(1).toLowerCase()}
+                        />
 
-            <div className="flex justify-end gap-2 pt-2">
-                <Button
-                    color="blue"
-                    onClick={() => setEditOpen(true)}
-                >
-                    Edit Profile
-                </Button >
-                <Button
-                    color="red"
-                    onClick={() => setDeleteOpen(true)}
-                >Delete
-                </Button>
-
-                <BabyFormModal
-                    mode="edit"
-                    baby={baby}
-                    open={editOpen}
-                    onClose={() => setEditOpen(false)}
-                    onSaved={loadBaby}
-                />
-
-                    <DeleteBabyModal
-                        baby={baby}
-                        open={deleteOpen}
-                        onClose={() => setDeleteOpen(false)}
-                        onDeleted={() => navigate("/babies")}
-                    />
-            </div>
+                        <ProfileField
+                            label="Age"
+                            value={ageLabel}
+                        />
+                    </div>
+                </section>
             </Card>
+
+            <section className="flex flex-col gap-4 rounded-xl border border-gray-200
+                bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+            >
+        <div className="min-w-0">
+            <h2 className="text-base font-semibold text-gray-900">
+                Delete Profile
+            </h2>
+
+            <p className="mt-1 text-sm text-gray-600">
+                Permanently remove this child profile.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            className="shrink-0 self-start rounded-lg
+                    border border-red-300 px-4 py-2.5
+                    text-sm font-medium text-red-600
+                    transition-colors hover:bg-red-50
+                    focus-visible:outline-2
+                    focus-visible:outline-offset-2
+                    focus-visible:outline-red-600
+                    sm:self-center"
+            onClick={() => setDeleteOpen(true)}
+        >
+            Delete Profile
+        </button>
+    </section>
+
+    <BabyFormModal
+        mode="edit"
+        baby={baby}
+        open={editOpen}
+        onClose={() => setEditOpen(false)}
+        onSaved={loadBaby}
+    />
+
+    <DeleteBabyModal
+        baby={baby}
+        open={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        onDeleted={() => navigate("/babies")}
+    />
+        </div>
+
 );
 }
 
