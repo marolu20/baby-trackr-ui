@@ -1,34 +1,40 @@
 import { Button } from "flowbite-react";
-import { LiaUserPlusSolid  } from "react-icons/lia";
+import { HiOutlineUserAdd, HiPlus } from "react-icons/hi";
 
-export function EmptyBabyState({onCreateClick}) {
-
+export function EmptyBabyState({ onCreateClick }) {
     return (
-        <div className="flex h-full w-full min-h-[400px] flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-200 bg-white p-8 text-center dark:border-gray-700 dark:bg-gray-800">
-
-            <div className="flex max-w-sm flex-col items-center text-center">
-
-                <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-500">
-                    <LiaUserPlusSolid className="h-7 w-7" />
+        <div className="flex min-h-[400px] w-full flex-col
+            items-center justify-center rounded-xl
+            border border-gray-200 bg-white p-6 text-center
+            sm:p-8"
+        >
+            <div className="flex max-w-sm flex-col items-center">
+                <div className="mb-4 flex h-16 w-16
+                    items-center justify-center rounded-full
+                    bg-blue-50 text-blue-600"
+                >
+                    <HiOutlineUserAdd className="h-8 w-8" />
                 </div>
 
-                <h2 className="mb-3 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl dark:text-white">
-                    No Baby Profiles Found
+                <h2 className="text-lg font-semibold text-gray-900">
+                    No child profiles yet
                 </h2>
 
-                <p className="mb-6 text-base font-normal leading-relaxed text-gray-500 dark:text-gray-400">
-                    You haven't added any profiles yet. <br />Create a profile to start tracking daily events.
+                <p className="mb-6 mt-2 text-sm
+                    leading-relaxed text-gray-600"
+                >
+                    Add a child profile to start tracking
+                    daily activities.
                 </p>
 
                 <Button
                     color="blue"
                     onClick={onCreateClick}
-                    size="md"
-                    className="px-2 font-medium"
+                    className="font-medium"
                 >
-                    Create New Baby Profile
+                    <HiPlus className="mr-2 h-5 w-5" />
+                    Add Child
                 </Button>
-
             </div>
         </div>
     );
