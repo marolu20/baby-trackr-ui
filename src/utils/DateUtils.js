@@ -190,15 +190,6 @@ function getActivityDateLabel(date, referenceDate) {
     return date.toLocaleDateString("en-US", options);
 }
 
-function formatActivityTime(date) {
-
-    return date.toLocaleTimeString("en-US", {
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true
-    });
-}
-
 export function formatActivityTimestamp(
     timestamp,
     referenceDate = new Date()
@@ -239,4 +230,22 @@ export function formatActivityTimeRange(
     }
 
     return `${formatActivityTimestamp(start, referenceDate)} – ${formatActivityTimestamp(end, referenceDate)}`;
+}
+
+export function formatActivityTime(timestamp) {
+    if (timestamp == null) {
+        return "Time unavailable";
+    }
+
+    const date = new Date(timestamp);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Time unavailable";
+    }
+
+    return date.toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+    });
 }
