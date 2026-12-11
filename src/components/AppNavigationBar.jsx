@@ -1,7 +1,6 @@
 import { Navbar, Dropdown, Button, DropdownDivider, DropdownItem } from "flowbite-react";
 import {
     HiPlus,
-    HiOutlineBell,
     HiChevronDown,
     HiMenu
 } from "react-icons/hi";
@@ -65,7 +64,7 @@ export function AppNavigationBar({
                             <DropdownItem onClick={onAddBaby}
                                 className="text-blue-600 font-medium hover:bg-blue-50 dark:hover:bg-blue-900/20"
                             >
-                                + Add New Baby
+                                + Add New Child
                             </DropdownItem>
                         <DropdownDivider />
                     </Dropdown>
@@ -81,34 +80,6 @@ export function AppNavigationBar({
                         <HiPlus className="mr-1.5 h-4 w-4" />
                         Log Event
                     </Button>
-                </div>
-
-                <div className="col-start-2 row-start-1 flex items-center justify-end gap-2 lg:gap-4">
-                    <button className="relative p-2 rounded-lg text-gray-400 hover:bg-gray-50 hover:text-gray-600 transition-colors">
-                        <HiOutlineBell className="h-5 w-5" />
-                        <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white" />
-                    </button>
-
-                    <div className="hidden h-5 w-px bg-gray-200 md:block" />
-
-                    <Dropdown
-                        label={
-                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 font-bold text-xs text-blue-700 select-none">
-                                M
-                            </div>
-                        }
-                        inline
-                        arrowIcon={false}
-                    >
-                        <Dropdown.Header>
-                            <span className="block text-sm font-semibold text-gray-900">
-                                User Name
-                            </span>
-                            <span className="block truncate text-xs text-gray-500">
-                                username@email.com
-                            </span>
-                        </Dropdown.Header>
-                    </Dropdown>
                 </div>
             </div>
         </Navbar>

@@ -1,9 +1,9 @@
 import {
     HiOutlineHome,
-    HiUser,
-    HiDocumentReport,
-    HiTrendingUp,
-    HiOutlineUserCircle,
+    HiOutlineUser,
+    HiOutlineClipboardList,
+    HiOutlineChartBar,
+    HiOutlineInformationCircle,
     HiX
 } from "react-icons/hi";
 import { LuBaby } from "react-icons/lu";
@@ -13,11 +13,16 @@ export function AppSideBar({ open, onClose }) {
     const location = useLocation();
     const currentPath = location.pathname;
 
+    const isActivePath = (path) => {
+        return currentPath === path ||
+            currentPath.startsWith(`${path}/`);
+    };
+
     const getLinkClass = (path) => {
         const baseClass = "flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 w-full";
         const activeClass = "bg-blue-50 text-blue-600 font-semibold";
         const inactiveClass = "text-gray-600 hover:bg-gray-100 hover:text-gray-900";
-        return `${baseClass} ${currentPath === path ? activeClass : inactiveClass}`;
+        return `${baseClass} ${isActivePath(path) ? activeClass : inactiveClass}`;
     };
 
     return (
@@ -65,6 +70,7 @@ export function AppSideBar({ open, onClose }) {
                         <Link
                             to="/home"
                             className={getLinkClass("/home")}
+                            aria-current={currentPath === "/home" ? "page" : undefined}
                             onClick={onClose}
                         >
                             <HiOutlineHome className="h-5 w-5 opacity-80"/>
@@ -74,42 +80,54 @@ export function AppSideBar({ open, onClose }) {
                         <Link
                             to="/babies"
                             className={getLinkClass("/babies")}
+                            aria-current={
+                                currentPath === "/babies"
+                                    ? "page"
+                                    : isActivePath("/babies")
+                                        ? "location"
+                                        : undefined
+                            }
                             onClick={onClose}
                         >
-                            <HiUser className="h-5 w-5 opacity-80"/>
-                            <span>Babies</span>
+                            <HiOutlineUser className="h-5 w-5 opacity-80"/>
+                            <span>Child Profiles</span>
                         </Link>
 
                         <Link
                             to="/activity"
                             className={getLinkClass("/activity")}
+                            aria-current={currentPath === "/activity" ? "page" : undefined}
                             onClick={onClose}
                         >
-                            <HiDocumentReport className="h-5 w-5 opacity-80"/>
+                            <HiOutlineClipboardList className="h-5 w-5 opacity-80"/>
                             <span>Activity Log</span>
                         </Link>
 
                         <Link
                             to="/reports"
                             className={getLinkClass("/reports")}
+                            aria-current={currentPath === "/reports" ? "page" : undefined}
                             onClick={onClose}
                         >
-                            <HiTrendingUp className="h-5 w-5 opacity-80"/>
+                            <HiOutlineChartBar className="h-5 w-5 opacity-80"/>
                             <span>Reports</span>
                         </Link>
                     </nav>
                 </div>
 
-                <div className="border-t border-gray-200 pt-4">
+                <nav
+                    aria-label="Primary navigation"
+                    className="space-y-1.5"
+                >
                     <Link
-                        to="/settings"
-                        className={getLinkClass("/settings")}
+                        to="/about"
+                        className={getLinkClass("/about")}
                         onClick={onClose}
                     >
-                        <HiOutlineUserCircle className="h-5 w-5 opacity-80"/>
-                        <span>Settings</span>
+                        <HiOutlineInformationCircle className="h-5 w-5 opacity-80"/>
+                        <span>About</span>
                     </Link>
-                </div>
+                </nav>
             </aside>
         </>
     );
