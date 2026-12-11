@@ -43,6 +43,8 @@
                 navigate(`/activity?babyId=${baby.id}`);
             } else if (location.pathname === "/reports") {
                 navigate(`/reports?babyId=${baby.id}`);
+            } else if (location.pathname === "/about") {
+                navigate("/about", { replace: true });
             } else {
                 navigate(`/babies/${baby.id}`);
             }
@@ -161,7 +163,6 @@
             loadBabies();
         }, []);
     
-        useEffect(() => {}, [currentBaby])
         return (
             <div className="flex h-screen">
                 <AppSideBar
