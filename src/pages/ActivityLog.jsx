@@ -537,7 +537,7 @@ export function ActivityLog() {
                             </label>
 
                             <Datepicker
-                                key={draftFilters.startDate ? "start-selected" : "start-empty"}
+                                key={draftFilters.endDate ? "end-selected" : "end-empty"}
                                 id="activity-end-date"
                                 value={parseFilterDate(draftFilters.endDate)}
                                 maxDate={today}
@@ -804,7 +804,8 @@ export function ActivityLog() {
                                 ))}
                             </div>
 
-                            <div className="mt-8 border-t border-gray-100 pt-6">
+                            {pagination.totalPages > 1 && (
+                                <div className="mt-8 border-t border-gray-100 pt-6">
 
                                 {/* Mobile and smaller tablets */}
                                 <div className="flex flex-col items-center gap-2 lg:hidden">
@@ -831,6 +832,7 @@ export function ActivityLog() {
                                     />
                                 </div>
                             </div>
+                        )}
                         </>
                     ) : (
                         <div className="flex min-h-[200px] flex-col items-center justify-center gap-3 py-6 text-center">

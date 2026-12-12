@@ -81,7 +81,9 @@ export default function FeedingReport({ babyId, period, granularity }) {
 
                 <ReportSummaryCard
                     title="Total Ounces"
-                    value={report.overall.totalOunces}
+                    value={report.overall.totalOunces.toLocaleString("en-US", {
+                        maximumFractionDigits: 1
+                    })}
                     unit="oz"
                     icon={LuDroplets}
                     iconColor="text-blue-500"
