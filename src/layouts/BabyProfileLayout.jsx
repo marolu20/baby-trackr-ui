@@ -1,6 +1,5 @@
 import { HiArrowLeft } from "react-icons/hi";
-import BabyProfile from "../components/baby/BabyProfile.jsx";
-import { Link } from "react-router-dom";
+import BabyProfile from "../pages/BabyProfile.jsx";import { Link } from "react-router-dom";
 
 function BabyProfileLayout({baby, loadBaby}) {
     return (
