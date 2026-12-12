@@ -351,8 +351,8 @@ export default function HomePage() {
 
                 <div className="min-w-0 flex-1">
 
-                    <h3 className="font-semibold text-gray-900">
-                        Explore detailed reports
+                    <h3 className="text-base font-semibold text-gray-900">
+                        Explore Detailed Reports
                     </h3>
 
                     <p className="mt-1 text-sm text-gray-500">
@@ -378,7 +378,7 @@ export default function HomePage() {
                     items-center justify-center gap-3">
                     <Spinner aria-label="Loading baby profiles" />
 
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-gray-600">
                         Loading baby profiles...
                     </p>
                 </div>
@@ -397,7 +397,7 @@ export default function HomePage() {
                     />
 
                     <h2 className="text-lg font-semibold text-gray-900">
-                        Unable to load baby profiles
+                        Unable to load child profiles
                     </h2>
 
                     <p className="text-sm text-gray-500">
@@ -431,7 +431,7 @@ export default function HomePage() {
                         Select a Baby
                     </h2>
 
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-gray-600">
                         Choose a baby from the navigation bar
                         to view their daily activity.
                     </p>
@@ -458,7 +458,7 @@ export default function HomePage() {
                     Home
                 </h1>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-gray-600">
                     A snapshot of your baby's daily activity.
                 </p>
             </div>

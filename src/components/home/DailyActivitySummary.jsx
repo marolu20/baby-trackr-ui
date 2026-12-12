@@ -44,9 +44,8 @@ export default function DailyActivitySummary({ dashboard }) {
                     activityType="FEEDING"
                     title="Feeding"
                     icon={GiBabyBottle}
-
-                    primaryValue={`${Number(feed.totalOunces.toFixed(1))} oz`}
-
+                    primaryValue={Number(feed.totalOunces.toFixed(1))}
+                    primaryUnit="oz"
                     secondaryValue={`${feed.totalFeedings} ${
                         feed.totalFeedings === 1 ? "feeding" : "feedings"
                     }`}
@@ -72,21 +71,16 @@ export default function DailyActivitySummary({ dashboard }) {
                     activityType="SLEEP"
                     title="Sleep"
                     icon={GiNightSleep}
-
                     primaryValue={formatDuration(sleep.totalSleepMinutes)}
-
                     secondaryValue={`${sleep.totalSleepSessions} ${
                         sleep.totalSleepSessions === 1 ? "session" : "sessions"
                     }`}
-
                     lastActivityLabel="Last sleep"
-
                     lastActivityValue={
                         lastSleep
                             ? formatDuration(lastSleep.sleepDurationMinutes)
                             : null
                     }
-
                     lastActivityTime={
                         lastSleep
                             ? formatActivityTimeRange(
@@ -95,18 +89,21 @@ export default function DailyActivitySummary({ dashboard }) {
                             )
                             : null
                     }
-
                     emptyMessage="No sleep recorded yet"
                 />
 
                 <DailyActivityCard
-                    className="md:col-span-2 xl:col-span-1"                    activityType="DIAPER"
+                    className="md:col-span-2 xl:col-span-1"
+                    activityType="DIAPER"
                     title="Diapers"
                     icon={TbDiaper}
 
-                    primaryValue={`${diaper.totalDiaperChanges} ${
-                        diaper.totalDiaperChanges === 1 ? "change" : "changes"
-                    }`}
+                    primaryValue={diaper.totalDiaperChanges}
+                    primaryUnit={
+                        diaper.totalDiaperChanges === 1
+                            ? "change"
+                            : "changes"
+                    }
 
                     secondaryValue={`${diaper.totalWetDiapers} wet ·
                     ${diaper.totalSolidDiapers} solid ·

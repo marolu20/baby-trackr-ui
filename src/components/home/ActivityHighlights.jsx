@@ -15,8 +15,7 @@ function SleepHighlightRow({
     return (
         <div className="flex min-w-0 items-start gap-3">
 
-            <Icon className="mt-1 h-5 w-5 shrink-0
-                             text-indigo-500" />
+            <Icon className="mt-1 h-5 w-5 shrink-0 text-[#75658C]" />
 
             <div className="flex min-w-0 flex-1 flex-col
                             gap-2 sm:flex-row
@@ -25,7 +24,7 @@ function SleepHighlightRow({
 
                 <div className="min-w-0">
 
-                    <h4 className="font-semibold text-gray-900">
+                    <h4 className="text-base font-semibold text-gray-900">
                         {title}
                     </h4>
 
@@ -34,15 +33,14 @@ function SleepHighlightRow({
                     </p>
 
                     {sleepSession ? (
-                        <p className="mt-2 text-sm text-gray-600">
+                        <p className="mt-1 text-sm text-gray-600">
                             {formatActivityTimeRange(
                                 sleepSession.startTime,
                                 sleepSession.endTime
                             )}
                         </p>
                     ) : (
-                        <p className="mt-2 text-sm italic
-                                      text-gray-500">
+                        <p className="mt-1 text-sm text-gray-500">
                             {emptyMessage}
                         </p>
                     )}
@@ -50,8 +48,7 @@ function SleepHighlightRow({
                 </div>
 
                 {sleepSession && (
-                    <p className="shrink-0 text-2xl
-                                  font-bold text-gray-900">
+                    <p className="shrink-0 text-2xl font-semibold text-[#75658C]">
                         {formatDuration(
                             sleepSession.sleepDurationMinutes
                         )}
@@ -78,15 +75,15 @@ export default function ActivityHighlights({
             </h2>
 
             <div className="flex flex-col gap-4 rounded-xl border
-                border-indigo-200 bg-indigo-50 p-4 sm:p-5">
+                border-[#E7E0EB] bg-[#F4F0F6] p-4 sm:p-5">
 
                 <div className="flex items-center gap-2">
 
                     <GiNightSleep
-                        className="h-6 w-6 shrink-0 text-indigo-600"
+                        className="h-6 w-6 shrink-0 text-[#75658C]"
                     />
 
-                    <h3 className="font-semibold text-indigo-600">
+                    <h3 className="text-base font-semibold text-[#75658C]">
                         Sleep Highlights
                     </h3>
 
@@ -100,7 +97,7 @@ export default function ActivityHighlights({
                     emptyMessage="No sleep recorded in the last 7 completed days."
                 />
 
-                <div className="border-t border-indigo-200" />
+                <div className="border-t border-[#E0D9E5]" />
 
                 <SleepHighlightRow
                     title="All-time sleep record"

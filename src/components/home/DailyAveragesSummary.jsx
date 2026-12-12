@@ -81,20 +81,20 @@ return (
                 activityType="FEEDING"
                 title="Feeding"
                 icon={GiBabyBottle}
-                primaryValue={`${averageOunces} oz`}
+                primaryValue={averageOunces}
+                primaryUnit="oz"
                 hasActivity={feeding.hasActivity}
             >
-                <p className="font-semibold text-gray-900">
-                    {averageFeedings} {
-                    Number(averageFeedings) === 1
-                        ? "feeding"
-                        : "feedings"
-                }
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
 
-                <p className="mt-1 text-sm text-gray-500">
-                    per day
-                </p>
+                    <span className="text-sm text-gray-500">
+                        Feedings per day
+                    </span>
+
+                    <span className="text-sm font-medium text-gray-900">
+                        {averageFeedings}
+                    </span>
+                </div>
             </DailyAverageCard>
 
             <DailyAverageCard
@@ -110,14 +110,15 @@ return (
                 activityType="DIAPER"
                 title="Diapers"
                 icon={TbDiaper}
-                primaryValue={`${averageDiaperChanges} ${
+                primaryValue={averageDiaperChanges}
+                primaryUnit={
                     Number(averageDiaperChanges) === 1
                         ? "change"
                         : "changes"
-                }`}
+                }
                 hasActivity={diaper.hasActivity}
             >
-                <div className="space-y-2 text-sm">
+                <div className="space-y-1.5 text-sm">
 
                     <div className="flex items-center
                                     justify-between">

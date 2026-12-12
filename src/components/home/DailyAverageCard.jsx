@@ -1,12 +1,12 @@
 const ACTIVITY_STYLES = {
     FEEDING: {
-        accent: "text-blue-600"
+        accent: "text-[#466B85]"
     },
     SLEEP: {
-        accent: "text-indigo-600"
+        accent: "text-[#75658C]"
     },
     DIAPER: {
-        accent: "text-emerald-600"
+        accent: "text-[#527D70]"
     }
 };
 
@@ -15,6 +15,7 @@ export default function DailyAverageCard({
      title,
      icon: Icon,
      primaryValue,
+     primaryUnit,
      hasActivity,
      children,
      className = ""
@@ -24,19 +25,19 @@ export default function DailyAverageCard({
 
     return (
         <div className={`flex h-full min-w-0 flex-col
-            gap-3 sm:gap-4 rounded-xl border
-            border-gray-200 bg-white p-4 sm:p-5
+            gap-3 rounded-xl border
+            border-gray-200 bg-white p-4
             ${className}`}>
 
-            <div className="flex items-center gap-2">
+            <div className="flex w-full items-center justify-between gap-2">
 
-                <Icon
-                    className={`h-6 w-6 shrink-0 ${styles.accent}`}
-                />
-
-                <h3 className={`font-semibold ${styles.accent}`}>
+                <h3 className="text-base font-semibold text-gray-900">
                     {title}
                 </h3>
+
+                <Icon
+                    className={`ml-auto h-8 w-8 shrink-0 ${styles.accent}`}
+                />
 
             </div>
 
@@ -44,24 +45,35 @@ export default function DailyAverageCard({
                 <>
                     <div>
 
-                        <p className="break-words text-2xl font-bold text-gray-900">
-                            {primaryValue}
-                        </p>
+                        <div className="flex flex-wrap items-baseline gap-x-1">
 
-                        <p className="mt-1 text-sm text-gray-600">
+                            <span className={`min-w-0 break-words text-2xl
+                                font-semibold ${styles.accent}`}>
+                                {primaryValue}
+                            </span>
+
+                            {primaryUnit && (
+                                <span className="text-sm text-gray-500">
+                                    {primaryUnit}
+                                </span>
+                            )}
+
+                        </div>
+
+                        <p className="text-xs text-gray-500">
                             per day
                         </p>
 
                     </div>
 
                     {children && (
-                        <div className="border-t border-gray-200 pt-4">
+                        <div className="border-t border-gray-200 pt-3">
                             {children}
                         </div>
                     )}
                 </>
             ) : (
-                <p className="text-sm italic text-gray-500">
+                <p className="text-sm text-gray-500">
                     No activity recorded
                 </p>
             )}

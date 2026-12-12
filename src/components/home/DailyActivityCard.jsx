@@ -1,21 +1,18 @@
 const ACTIVITY_STYLES = {
     FEEDING: {
-        background: "bg-blue-50",
-        border: "border-blue-200",
-        accent: "text-blue-600",
-        divider: "border-blue-200"
+        accent: "text-[#466B85]",
+        background: "bg-[#E5EDF2]",
+        border: "border-[#CEDDE6]"
     },
     SLEEP: {
-        background: "bg-indigo-50",
-        border: "border-indigo-200",
-        accent: "text-indigo-600",
-        divider: "border-indigo-200"
+        accent: "text-[#75658C]",
+        background: "bg-[#EBE5F0]",
+        border: "border-[#DCD3E5]"
     },
     DIAPER: {
-        background: "bg-emerald-50",
-        border: "border-emerald-200",
-        accent: "text-emerald-600",
-        divider: "border-emerald-200"
+        accent: "text-[#527D70]",
+        background: "bg-[#E4EFEB]",
+        border: "border-[#CCDCD5]"
     }
 };
 
@@ -24,6 +21,7 @@ export default function DailyActivityCard({
       title,
       icon: Icon,
       primaryValue,
+      primaryUnit,
       secondaryValue,
       lastActivityLabel,
       lastActivityValue,
@@ -37,48 +35,68 @@ export default function DailyActivityCard({
     const hasLastActivity = lastActivityValue != null;
 
     return (
-        <div className={`flex h-full min-w-0 flex-col gap-3 sm:gap-4 rounded-xl border p-4 sm:p-5 ${styles.background} ${styles.border} ${className}`}>
+        <div className={`flex h-full min-w-0 flex-col
+            gap-3 rounded-xl border p-4
+            ${styles.background}
+            ${styles.border}
+            ${className}`}>
             {/* Card heading */}
-            <div className="flex items-center gap-2">
+            <div className="flex w-full items-center justify-between gap-2">
 
-                <Icon className={`h-6 w-6 shrink-0 ${styles.accent}`} />
-
-                <h3 className={`font-semibold ${styles.accent}`}>
+                <h3 className="text-base font-semibold text-gray-900">
                     {title}
                 </h3>
+
+                <Icon
+                    className={`h-8 w-8 shrink-0 ${styles.accent}`}
+                />
 
             </div>
 
             {/* Today's totals */}
             <div>
-                <p className="break-words text-2xl font-bold text-gray-900">
-                    {primaryValue}
-                </p>
+                <div className="flex flex-wrap items-baseline gap-x-1">
+                    <span className={`min-w-0 break-words text-2xl
+                        font-semibold ${styles.accent}`}>
+                        {primaryValue}
+                    </span>
 
-                <p className="mt-1 text-sm text-gray-600">
+                    {primaryUnit && (
+                        <span className="text-sm text-gray-600">
+                            {primaryUnit}
+                    </span>
+                )}
+            </div>
+
+                <p className="text-xs text-gray-600">
                     {secondaryValue}
                 </p>
             </div>
 
             {/* Last recorded activity */}
-            <div className={`mt-auto border-t pt-4 ${styles.divider}`}>
+            <div className={`mt-auto border-t pt-3 ${styles.border}`}>
 
-                <p className="text-xs font-medium text-gray-500">
-                    {lastActivityLabel}
-                </p>
+                <div className="flex flex-wrap items-baseline
+                    justify-between gap-x-2 gap-y-1">
 
-                {hasLastActivity ? (
-                    <>
-                        <p className="mt-1 font-semibold text-gray-900">
+                    <p className="text-xs font-medium text-gray-600">
+                        {lastActivityLabel}
+                    </p>
+
+                    {hasLastActivity && (
+                        <p className="text-sm font-semibold text-gray-900">
                             {lastActivityValue}
                         </p>
+                    )}
 
-                        <p className="mt-1 text-xs text-gray-500">
-                            {lastActivityTime}
-                        </p>
-                    </>
+                </div>
+
+                {hasLastActivity ? (
+                    <p className="mt-1 text-xs text-gray-600">
+                        {lastActivityTime}
+                    </p>
                 ) : (
-                    <p className="mt-2 text-sm italic text-gray-500">
+                    <p className="mt-1 text-sm text-gray-600">
                         {emptyMessage}
                     </p>
                 )}
