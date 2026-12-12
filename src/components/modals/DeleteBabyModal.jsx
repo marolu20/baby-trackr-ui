@@ -23,10 +23,9 @@ export function DeleteBabyModal({open, onClose, onDeleted}) {
                 throw new Error('Failed to delete in the backend');
             }
 
-            onDeleted?.();
+            await onDeleted?.();
             onClose();
 
-            onClose();
         } catch (error) {
             console.error("Error deleting baby profile:", error);
             alert("Something went wrong. Please try again.");
