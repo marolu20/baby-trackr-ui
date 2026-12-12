@@ -5,14 +5,12 @@ import EmptyBabyState from "../components/EmptyBabyState.jsx"
 import BabyFormModal from "../components/modals/BabyFormModal.jsx"
 import BabyProfileLayout from "../layouts/BabyProfileLayout.jsx"
 import { Spinner } from "flowbite-react";
-import getDashboard from "../api/dashboardApi.js";
 
 function Baby () {
     const { id } = useParams();
     const [ baby, setBaby ] = useState(null);
     const [ hasBaby, setHasBaby ] = useState(true)
     const [ createOpen, setCreateOpen ] = useState(false)
-    const [ dashboard, setDashboard ] = useState()
 
     async function loadBaby() {
         try {
@@ -29,31 +27,8 @@ function Baby () {
         }
     }
 
-    async function loadDashboard() {
-        console.log("Loading Dashboard")
-        try {
-            const data = await getDashboard(id);
-            setDashboard(data);
-        } catch (error) {
-            console.error("Dashboard fetch error:", error);
-        }
-    }
-
-
     useEffect(() => {
         loadBaby();
-        loadDashboard();
-
-        function handleRefresh() {
-            console.log("Baby page received eventDataChanged")
-            setTimeout(() => {
-                loadDashboard();
-            }, 5000);
-        }
-
-        window.addEventListener("eventDataChanged", handleRefresh);
-
-        return () => window.removeEventListener("eventDataChanged", handleRefresh);
     }, [id]);
 
     if (!hasBaby) {
@@ -72,15 +47,13 @@ function Baby () {
         );
     }
 
-    if (!baby || !dashboard) {
-        return <Spinner aria-label="Loading dashboard" />;
+    if (!baby) {
+        return <Spinner aria-label="Loading child profile" />;
     }
 
     return <BabyProfileLayout
         baby={baby}
-        dashboard={dashboard}
         loadBaby={loadBaby}
-        loadDashboard={loadDashboard}
     />
 }
 

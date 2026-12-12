@@ -1,9 +1,13 @@
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate, useOutletContext } from "react-router-dom"
 import { Card } from "flowbite-react";
 import { Button } from "flowbite-react";
 import { LuBaby } from "react-icons/lu";
-import { HiOutlinePencil } from "react-icons/hi";
+import {
+    HiOutlinePencil,
+    HiOutlineClipboardList,
+    HiChevronRight
+} from "react-icons/hi";
 import { ProfileField } from "../components/ProfileField.jsx"
 import { formatDate } from "../utils/DateUtils.js";
 import { BabyFormModal } from "../components/modals/BabyFormModal.jsx"
@@ -15,6 +19,7 @@ export function BabyProfile({baby, loadBaby}) {
     const [editOpen, setEditOpen ] = useState(false)
     const [deleteOpen, setDeleteOpen ] = useState(false)
     const navigate = useNavigate()
+    const { loadBabies } = useOutletContext();
 
     if (!baby) {
         return (
@@ -95,6 +100,36 @@ export function BabyProfile({baby, loadBaby}) {
                         />
                     </div>
                 </section>
+
+                <Link
+                    to={`/activity?babyId=${baby.id}`}
+                    className="group flex items-center gap-3
+                        rounded-lg border-t border-gray-200 pt-4
+                        focus-visible:outline-2
+                        focus-visible:outline-offset-4
+                        focus-visible:outline-blue-600"
+                >
+                    <HiOutlineClipboardList
+                        className="h-5 w-5 shrink-0 text-blue-600"
+                        aria-hidden="true"
+                    />
+
+                    <div className="min-w-0 flex-1">
+                        <p className="text-sm font-medium text-blue-600
+                            group-hover:text-blue-700">
+                            View Activity History
+                        </p>
+
+                        <p className="mt-1 text-xs text-gray-500">
+                            View and manage recorded activities.
+                        </p>
+                    </div>
+
+                    <HiChevronRight
+                        className="h-5 w-5 shrink-0 text-blue-600"
+                        aria-hidden="true"
+                    />
+                </Link>
             </Card>
 
             <section className="flex flex-col gap-4 rounded-xl border border-gray-200
@@ -138,7 +173,10 @@ export function BabyProfile({baby, loadBaby}) {
         baby={baby}
         open={deleteOpen}
         onClose={() => setDeleteOpen(false)}
-        onDeleted={() => navigate("/babies")}
+        onDeleted={async () => {
+            await loadBabies();
+            navigate("/babies");
+        }}
     />
         </div>
 
