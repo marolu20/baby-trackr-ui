@@ -67,7 +67,7 @@ export function ActivityLog() {
         ? String(currentBaby.id)
         : null;
 
-    const PAGE_SIZE = 2;
+    const PAGE_SIZE = 20;
     const [pagination, setPagination] = useState({
         page: 1,
         pageSize: PAGE_SIZE,
